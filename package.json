@@ -45,6 +45,41 @@
       "import": "./dist/persistence.js",
       "default": "./dist/persistence.js"
     },
+    "./fields/checkbox": {
+      "types": "./dist/fields/CheckBoxField/index.d.ts",
+      "import": "./dist/fields/checkbox.js",
+      "default": "./dist/fields/checkbox.js"
+    },
+    "./fields/input": {
+      "types": "./dist/fields/InputField/index.d.ts",
+      "import": "./dist/fields/input.js",
+      "default": "./dist/fields/input.js"
+    },
+    "./fields/number": {
+      "types": "./dist/fields/NumberField/index.d.ts",
+      "import": "./dist/fields/number.js",
+      "default": "./dist/fields/number.js"
+    },
+    "./fields/radio": {
+      "types": "./dist/fields/RadioField/index.d.ts",
+      "import": "./dist/fields/radio.js",
+      "default": "./dist/fields/radio.js"
+    },
+    "./fields/select": {
+      "types": "./dist/fields/SelectField/index.d.ts",
+      "import": "./dist/fields/select.js",
+      "default": "./dist/fields/select.js"
+    },
+    "./fields/switch": {
+      "types": "./dist/fields/SwitchField/index.d.ts",
+      "import": "./dist/fields/switch.js",
+      "default": "./dist/fields/switch.js"
+    },
+    "./fields/textarea": {
+      "types": "./dist/fields/TextAreaField/index.d.ts",
+      "import": "./dist/fields/textarea.js",
+      "default": "./dist/fields/textarea.js"
+    },
     "./styles.css": "./dist/styles.css",
     "./style.css": "./dist/style.css",
     "./stepper/styles.css": "./dist/stepper/styles.css",

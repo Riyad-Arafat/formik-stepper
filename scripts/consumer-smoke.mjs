@@ -66,6 +66,8 @@ import {
   TextAreaField,
 } from "formik-stepper/default";
 import { DraftPersistence } from "formik-stepper/persistence";
+import { InputField as DirectInputField } from "formik-stepper/fields/input";
+import { SelectField as DirectSelectField } from "formik-stepper/fields/select";
 
 assert.equal(typeof StepperProvider, "function");
 assert.equal(typeof useStepper, "function");
@@ -74,6 +76,8 @@ assert.equal(typeof NumberField, "object");
 assert.equal(typeof SwitchField, "object");
 assert.equal(typeof TextAreaField, "object");
 assert.equal(typeof DraftPersistence, "function");
+assert.equal(typeof DirectInputField, "object");
+assert.equal(typeof DirectSelectField, "object");
 
 const markup = renderToString(
   React.createElement(

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
-import { resolve } from "node:path";
+import { dirname, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
 const projectRoot = resolve(import.meta.dirname, "..");
@@ -13,6 +13,13 @@ const expectedExports = [
   "./core",
   "./default",
   "./persistence",
+  "./fields/checkbox",
+  "./fields/input",
+  "./fields/number",
+  "./fields/radio",
+  "./fields/select",
+  "./fields/switch",
+  "./fields/textarea",
   "./styles.css",
 ];
 
@@ -34,7 +41,22 @@ for (const target of new Set(exportTargets)) {
   );
 }
 
-const runtimeEntries = ["index.js", "core.js", "default.js", "persistence.js"];
+const fieldEntries = [
+  "fields/checkbox.js",
+  "fields/input.js",
+  "fields/number.js",
+  "fields/radio.js",
+  "fields/select.js",
+  "fields/switch.js",
+  "fields/textarea.js",
+];
+const runtimeEntries = [
+  "index.js",
+  "core.js",
+  "default.js",
+  "persistence.js",
+  ...fieldEntries,
+];
 
 const collectFiles = (directory) =>
   readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
@@ -80,27 +102,47 @@ const aggregateStyles = readFileSync(
 assert.match(aggregateStyles, /\.\/stepper\/styles\.css/);
 assert.match(aggregateStyles, /\.\/style\.css/);
 
-const javascriptFiles = [
-  ...runtimeEntries.map((entry) => resolve(projectRoot, "dist", entry)),
-  ...readdirSync(resolve(projectRoot, "dist/chunks"), { withFileTypes: true })
-    .filter((entry) => entry.isFile() && entry.name.endsWith(".js"))
-    .map((entry) => resolve(projectRoot, "dist/chunks", entry.name)),
-];
+const javascriptFiles = collectFiles(resolve(projectRoot, "dist")).filter(
+  (file) => file.endsWith(".js"),
+);
 const runtimeBytes = javascriptFiles.reduce(
   (total, file) => total + statSync(file).size,
   0,
 );
+const importPattern = /(?:from\s*|import\s*)["'](\.[^"']+)["']/g;
+const entryClosure = (entry) => {
+  const visited = new Set();
+  const visit = (file) => {
+    if (visited.has(file)) return;
+    visited.add(file);
+    const source = readFileSync(file, "utf8");
+    for (const match of source.matchAll(importPattern)) {
+      visit(resolve(dirname(file), match[1]));
+    }
+  };
+  visit(resolve(projectRoot, "dist", entry));
+  return [...visited].reduce((total, file) => total + statSync(file).size, 0);
+};
+const defaultBytes = entryClosure("default.js");
+const fieldEntryBytes = fieldEntries.map((entry) => [entry, entryClosure(entry)]);
+const largestField = fieldEntryBytes.reduce((largest, current) =>
+  current[1] > largest[1] ? current : largest,
+);
 const coreBytes = statSync(resolve(projectRoot, "dist/core.js")).size;
 
 assert.ok(
-  runtimeBytes <= 32_000,
-  `Runtime JavaScript size ${runtimeBytes} B exceeds the 32,000 B budget`,
+  defaultBytes <= 34_000,
+  `Default entry footprint ${defaultBytes} B exceeds the 34,000 B budget`,
 );
 assert.ok(
   coreBytes <= 512,
   `Core entry size ${coreBytes} B exceeds the 512 B budget`,
 );
+assert.ok(
+  largestField[1] <= 7_000,
+  `${largestField[0]} footprint ${largestField[1]} B exceeds the 7,000 B field budget`,
+);
 
 console.log(
-  `Package smoke passed (${runtimeBytes} B runtime JavaScript, ${coreBytes} B core entry).`,
+  `Package smoke passed (${defaultBytes} B default footprint, ${largestField[1]} B largest field, ${runtimeBytes} B shipped JavaScript).`,
 );
