@@ -390,8 +390,8 @@ legend.fs-field__label {
   inset-block: 0;
   inset-inline-end: 0.125rem;
   justify-content: center;
-  min-block-size: 2.5rem;
-  min-inline-size: 2.5rem;
+  min-block-size: 2.75rem;
+  min-inline-size: 2.75rem;
   padding: 0;
   position: absolute;
 }
@@ -407,7 +407,7 @@ legend.fs-field__label {
 }
 
 .input_group .fs-field__input:has(~ .fs-field__password-toggle) {
-  padding-inline-end: 3rem;
+  padding-inline-end: 3.25rem;
 }
 
 .fs-field--floating .fs-field__input {

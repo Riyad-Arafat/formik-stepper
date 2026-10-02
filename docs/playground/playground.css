@@ -23,7 +23,7 @@ button, select { cursor: pointer; }
   padding: .75rem clamp(1rem, 4vw, 3.5rem);
 }
 .workbench__header p { color: #b9c6bd; font-size: .875rem; margin: 0; }
-.workbench__brand { align-items: center; color: inherit; display: flex; gap: .75rem; text-decoration: none; }
+.workbench__brand { align-items: center; color: inherit; display: flex; gap: .75rem; min-height: 2.75rem; text-decoration: none; }
 .workbench__brand strong { color: #b8e986; font-weight: 600; }
 .workbench__mark {
   align-items: center;
@@ -139,7 +139,7 @@ button, select { cursor: pointer; }
 .code-panel__bar { align-items: center; border-bottom: 1px solid #3b4940; display: flex; justify-content: space-between; padding: .85rem 1rem; }
 .code-panel__bar p { color: #9fb0a4; font-size: .75rem; margin: 0 0 .2rem; }
 .code-panel__bar h3 { font-size: .95rem; margin: 0; }
-.code-panel__bar button { background: #b8e986; border: 0; border-radius: .35rem; color: #17211c; font-size: .85rem; font-weight: 750; min-height: 2.5rem; padding: .45rem .8rem; }
+.code-panel__bar button { background: #b8e986; border: 0; border-radius: .35rem; color: #17211c; font-size: .85rem; font-weight: 750; min-height: 2.75rem; padding: .45rem .8rem; }
 .code-panel pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .8rem; line-height: 1.65; margin: 0; max-height: 34rem; overflow: auto; padding: 1.25rem; }
 
 .workflow-gallery { margin: 3.5rem auto 0; max-width: 64rem; }

@@ -6,6 +6,7 @@ const stylesheet = readFileSync(
   resolve(process.cwd(), "src/stepper/styles.css"),
   "utf8",
 );
+const fieldStylesheet = readFileSync(resolve(process.cwd(), "src/style.css"), "utf8");
 
 const token = (name: string) => {
   const match = stylesheet.match(new RegExp(`${name}:\\s*(#[0-9a-fA-F]{6})`));
@@ -45,5 +46,14 @@ describe("default theme contract", () => {
     expect(contrast(token(name), token("--fs-color-surface"))).toBeGreaterThanOrEqual(
       4.5,
     );
+  });
+
+  it("keeps the password visibility target at least 44px square", () => {
+    const rule = fieldStylesheet.match(
+      /\.input_group \.fs-field__password-toggle\s*\{(?<declarations>[^}]+)\}/,
+    )?.groups?.declarations;
+
+    expect(rule).toContain("min-block-size: 2.75rem");
+    expect(rule).toContain("min-inline-size: 2.75rem");
   });
 });
