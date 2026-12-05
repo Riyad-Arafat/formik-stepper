@@ -118,6 +118,10 @@ export interface FormikStepperProps extends FormikConfig<FormikValues> {
   renderProgress?: (props: StepIndicatorRenderProps) => React.ReactNode;
   /** Replaces the default accessible validation summary. */
   renderErrorSummary?: (props: ErrorSummaryRenderProps) => React.ReactNode;
+  /** Exposes guarded navigation while a step is active. */
+  navigationRef?: React.Ref<NavigationRenderProps>;
+  /** Hides the built-in Previous, Next, and Submit buttons. */
+  hideDefaultButtons?: boolean;
   /** Replaces the default controls while retaining guarded navigation actions. */
   renderNavigation?: (props: NavigationRenderProps) => React.ReactNode;
   /** Called when validation, a guard, or submission throws during navigation. */
@@ -152,6 +156,8 @@ export interface FormikButtonsProps {
   beforePrevious?: StepTransitionGuard;
   onValidationFailure?: (errors: StepValidationError[]) => void;
   onTransitionPendingChange?: (isPending: boolean) => void;
+  navigationRef?: FormikStepperProps["navigationRef"];
+  hideDefaultButtons?: boolean;
   renderNavigation?: (props: NavigationRenderProps) => React.ReactNode;
   onTransitionError?: (failure: StepTransitionFailure) => void;
   renderTransitionError?: (props: TransitionErrorRenderProps) => React.ReactNode;

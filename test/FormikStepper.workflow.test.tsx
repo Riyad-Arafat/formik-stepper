@@ -12,7 +12,7 @@ import { Field, type FieldProps } from "formik";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { FormikStep } from "../src/fromikForm/FormikStep";
 import { FormikStepper } from "../src/fromikForm/FormikStepper";
-import { StepperDraftAdapter } from "../src/fromikForm/types";
+import { NavigationRenderProps, StepperDraftAdapter } from "../src/fromikForm/types";
 
 afterEach(cleanup);
 
@@ -40,6 +40,62 @@ describe("FormikStepper v3 workflow behavior", () => {
     expect(screen.getByRole("link", { name: "Enter a city" })).toBeTruthy();
     expect(screen.getByRole("textbox", { name: "City" }).getAttribute("aria-invalid")).toBe("true");
     expect(screen.queryByText("Review step")).toBeNull();
+  });
+
+  it("shares guarded navigation with buttons outside the form", async () => {
+    const navigation = React.createRef<NavigationRenderProps>();
+    const beforePrevious = vi.fn().mockReturnValueOnce(false).mockReturnValue(true);
+    const onSubmit = vi.fn().mockResolvedValue(undefined);
+
+    render(
+      <>
+        <button type="button" onClick={() => navigation.current?.onPrevious()}>
+          External back
+        </button>
+        <button type="button" onClick={() => navigation.current?.onNext()}>
+          External next
+        </button>
+        <button type="button" onClick={() => navigation.current?.onSubmit()}>
+          External submit
+        </button>
+        <FormikStepper
+          initialValues={{ email: "" }}
+          validate={({ email }) => email ? {} : { email: "Enter an email" }}
+          onSubmit={onSubmit}
+          beforePrevious={beforePrevious}
+          navigationRef={navigation}
+          hideDefaultButtons
+        >
+          <FormikStep id="details">
+            <Field name="email" aria-label="Email" />
+          </FormikStep>
+          <FormikStep id="review">Review order</FormikStep>
+        </FormikStepper>
+      </>,
+    );
+
+    expect(screen.queryByRole("button", { name: "Next", exact: true })).toBeNull();
+    await userEvent.click(screen.getByRole("button", { name: "External next" }));
+    expect(await screen.findByRole("link", { name: "Enter an email" })).toBeTruthy();
+
+    await userEvent.type(screen.getByRole("textbox", { name: "Email" }), "test@example.com");
+    await userEvent.click(screen.getByRole("button", { name: "External next" }));
+    expect(await screen.findByText("Review order")).toBeTruthy();
+    expect(navigation.current?.isLastStep).toBe(true);
+    expect(screen.queryByRole("button", { name: "Prev", exact: true })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Submit", exact: true })).toBeNull();
+
+    await userEvent.click(screen.getByRole("button", { name: "External back" }));
+    expect(beforePrevious).toHaveBeenCalledTimes(1);
+    expect(screen.getByText("Review order")).toBeTruthy();
+    await userEvent.click(screen.getByRole("button", { name: "External back" }));
+    expect(await screen.findByRole("textbox", { name: "Email" })).toBeTruthy();
+
+    await userEvent.click(screen.getByRole("button", { name: "External next" }));
+    await userEvent.click(screen.getByRole("button", { name: "External submit" }));
+    expect(await screen.findByRole("heading", { name: "Completed" })).toBeTruthy();
+    expect(onSubmit).toHaveBeenCalledTimes(1);
+    expect(navigation.current).toBeNull();
   });
 
   it("keeps the form open when Formik blocks submission", async () => {

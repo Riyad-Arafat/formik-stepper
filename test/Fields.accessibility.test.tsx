@@ -248,6 +248,34 @@ describe("built-in field accessibility", () => {
     expect(screen.getByText('{"priority":0}')).toBeTruthy();
   });
 
+  it("stores InputField number values as numbers and clears them to an empty string", async () => {
+    const user = userEvent.setup();
+
+    const Values = () => {
+      const { values } = useFormikContext<{ quantity: number | "" }>();
+      return <output>{JSON.stringify(values)}</output>;
+    };
+
+    render(
+      <Formik initialValues={{ quantity: "" }} onSubmit={vi.fn()}>
+        <Form>
+          <InputField name="quantity" label="Quantity" type="number" min={0} max={10} step={0.5} />
+          <Values />
+        </Form>
+      </Formik>,
+    );
+
+    const quantity = screen.getByRole("spinbutton", { name: "Quantity" });
+    expect(quantity.getAttribute("min")).toBe("0");
+    expect(quantity.getAttribute("max")).toBe("10");
+    expect(quantity.getAttribute("step")).toBe("0.5");
+
+    await user.type(quantity, "2.5");
+    expect(screen.getByText('{"quantity":2.5}')).toBeTruthy();
+    await user.clear(quantity);
+    expect(screen.getByText('{"quantity":""}')).toBeTruthy();
+  });
+
   it("stores NumberField values as numbers and preserves the configured empty value", async () => {
     const user = userEvent.setup();
 

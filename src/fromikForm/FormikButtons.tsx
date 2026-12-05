@@ -7,6 +7,7 @@ import {
 } from "formik";
 import {
   FormikButtonsProps,
+  NavigationRenderProps,
   StepTransitionFailure,
   StepTransitionGuard,
   TransitionErrorRenderProps,
@@ -88,6 +89,8 @@ export const FormikButtons = ({
   beforePrevious,
   onValidationFailure,
   onTransitionPendingChange,
+  navigationRef,
+  hideDefaultButtons,
   renderNavigation,
   onTransitionError,
   renderTransitionError,
@@ -282,17 +285,22 @@ export const FormikButtons = ({
     onTransitionPendingChange?.(isPending);
   }, [isPending, onTransitionPendingChange]);
 
+  const navigationActions = useMemo<NavigationRenderProps>(
+    () => ({
+      isFirstStep: step === 0,
+      isLastStep: step === childrenLength - 1,
+      isPending,
+      onNext,
+      onPrevious: onPrev,
+      onSubmit,
+    }),
+    [step, childrenLength, isPending, onNext, onPrev, onSubmit],
+  );
+  React.useImperativeHandle(navigationRef, () => navigationActions, [navigationActions]);
+
   const navigation = useMemo(() => {
-    if (renderNavigation) {
-      return renderNavigation({
-        isFirstStep: step === 0,
-        isLastStep: step === childrenLength - 1,
-        isPending,
-        onNext,
-        onPrevious: onPrev,
-        onSubmit,
-      });
-    }
+    if (renderNavigation) return renderNavigation(navigationActions);
+    if (hideDefaultButtons) return null;
 
     return (
       <div className="fs-navigation">
@@ -345,7 +353,9 @@ export const FormikButtons = ({
     );
   }, [
     childrenLength,
+    hideDefaultButtons,
     isPending,
+    navigationActions,
     nextButton?.label,
     nextButton?.style,
     onPrev,

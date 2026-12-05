@@ -51,6 +51,8 @@ interface FormikStepperContentProps {
   renderStepIndicator?: FormikStepperProps["renderStepIndicator"];
   renderProgress?: FormikStepperProps["renderProgress"];
   renderErrorSummary?: FormikStepperProps["renderErrorSummary"];
+  navigationRef?: FormikStepperProps["navigationRef"];
+  hideDefaultButtons?: FormikStepperProps["hideDefaultButtons"];
   renderNavigation?: FormikStepperProps["renderNavigation"];
   onTransitionError?: FormikStepperProps["onTransitionError"];
   renderTransitionError?: FormikStepperProps["renderTransitionError"];
@@ -74,6 +76,8 @@ const FormikStepperContent = ({
   renderStepIndicator,
   renderProgress,
   renderErrorSummary,
+  navigationRef,
+  hideDefaultButtons,
   renderNavigation,
   onTransitionError,
   renderTransitionError,
@@ -190,6 +194,8 @@ const FormikStepperContent = ({
             beforePrevious={beforePrevious}
             onValidationFailure={setValidationErrors}
             onTransitionPendingChange={setIsTransitionPending}
+            navigationRef={navigationRef}
+            hideDefaultButtons={hideDefaultButtons}
             renderNavigation={renderNavigation}
             onTransitionError={onTransitionError}
             renderTransitionError={renderTransitionError}
@@ -219,6 +225,8 @@ export const FormikStepper: React.FC<FormikStepperProps> = ({
     renderStepIndicator,
     renderProgress,
     renderErrorSummary,
+    navigationRef,
+    hideDefaultButtons,
     renderNavigation,
     onTransitionError,
     renderTransitionError,
@@ -285,6 +293,8 @@ export const FormikStepper: React.FC<FormikStepperProps> = ({
             renderStepIndicator={renderStepIndicator}
             renderProgress={renderProgress}
             renderErrorSummary={renderErrorSummary}
+            navigationRef={navigationRef}
+            hideDefaultButtons={hideDefaultButtons}
             renderNavigation={renderNavigation}
             onTransitionError={onTransitionError}
             renderTransitionError={renderTransitionError}

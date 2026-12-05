@@ -36,6 +36,58 @@ import "formik-stepper/dist/style.css";
 | `prevButton`      | Object  | N/A           | [Button Props](#button-props)                      |
 | `submitButton`    | Object  | N/A           | [Button Props](#button-props)                      |
 
+### Custom navigation
+
+Set `hideDefaultButtons` to hide the built-in controls. Pass a
+`navigationRef` to call `onNext`, `onPrevious`, or `onSubmit` from
+outside the form. The actions use the same validation and transition guards
+as the built-in controls. In TypeScript, type the ref as
+`useRef<NavigationRenderProps>(null)`, with `NavigationRenderProps` imported
+from `formik-stepper`.
+
+```jsx
+import { useRef } from "react";
+import { FormikStep, FormikStepper } from "formik-stepper";
+
+function Checkout({ saveOrder }) {
+  const navigation = useRef(null);
+
+  return (
+    <>
+      <FormikStepper
+        initialValues={{}}
+        onSubmit={saveOrder}
+        navigationRef={navigation}
+        hideDefaultButtons
+      >
+        <FormikStep id="details">Order details</FormikStep>
+        <FormikStep id="review">Review order</FormikStep>
+      </FormikStepper>
+
+      <button type="button" onClick={() => navigation.current?.onPrevious()}>
+        Back
+      </button>
+      <button
+        type="button"
+        onClick={() => {
+          const actions = navigation.current;
+          if (!actions || actions.isPending) return;
+
+          return actions.isLastStep ? actions.onSubmit() : actions.onNext();
+        }}
+      >
+        Continue
+      </button>
+    </>
+  );
+}
+```
+
+Read `navigation.current` when calling an action to get the current step.
+The ref is null before mounting, when there are no steps, and after completion.
+Use `renderNavigation` to render custom controls in the built-in footer position
+and receive navigation state as render props.
+
 ### FormikStep Props
 
 | Property | Type           | Default Value | Description                                                     |
@@ -52,6 +104,12 @@ import "formik-stepper/dist/style.css";
 | `style`  | CSS Properties | N/A           | [CSS Properties](https://www.w3schools.com/react/react_css.asp) |
 
 ### InputField Props
+
+Use `type="number"` for a numeric input. Formik stores numeric entries as numbers and uses `""` when the input is cleared.
+
+```jsx
+<InputField name="quantity" label="Quantity" type="number" min={0} step={0.5} />
+```
 
 | Property      | Type        | Default Value    | Description                                                      |
 | ------------- | ----------- | ---------------- | ---------------------------------------------------------------- |
