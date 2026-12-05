@@ -18,7 +18,8 @@ Do not reuse a published version. Increment the prerelease number for every arti
 Run the complete release gate from a clean checkout:
 
 ```bash
-yarn install --frozen-lockfile --non-interactive
+corepack enable
+yarn install --immutable
 yarn verify:release
 ```
 
