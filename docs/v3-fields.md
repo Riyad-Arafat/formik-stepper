@@ -15,6 +15,15 @@ import {
 import "formik-stepper/styles.css";
 ```
 
+For a narrow field-only integration, each control also has a direct entry:
+
+```tsx
+import { InputField } from "formik-stepper/fields/input";
+import { SelectField } from "formik-stepper/fields/select";
+```
+
+Available subpaths are `checkbox`, `input`, `number`, `radio`, `select`, `switch`, and `textarea`. Existing imports from `formik-stepper` and `formik-stepper/default` remain supported.
+
 ## Shared contract
 
 All bundled fields accept:
