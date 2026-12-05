@@ -55,6 +55,12 @@ Errors appear only after Formik marks the field touched. The default renderer co
 />
 ```
 
+Use `type="number"` for a native numeric input with optional `min`, `max`, and `step` constraints. Formik stores valid entries as JavaScript numbers and clears the field to `""`.
+
+```tsx
+<InputField name="quantity" label="Quantity" type="number" min={0} step={0.5} />
+```
+
 Password inputs include a keyboard-operable visibility button with pressed state and an accessible name. Pass `floating` for the compact floating-label treatment or `inline` for a desktop label/control row; inline fields stack at phone widths.
 
 ## CheckBoxField
@@ -99,7 +105,7 @@ Pass `floating` to place its visible label inside the textarea until the control
 />
 ```
 
-Unlike `<InputField type="number">`, `NumberField` stores non-empty values as JavaScript numbers instead of numeric strings. Empty input resolves to `""` by default or `null` when `emptyValue={null}` is provided. Native `min`, `max`, and `step` constraints remain available.
+`NumberField` stores valid entries as JavaScript numbers. Empty input resolves to `""` by default or `null` when `emptyValue={null}` is provided. Native `min`, `max`, and `step` constraints remain available.
 
 `NumberField` also accepts `floating` and follows the same empty, focused, and filled label states as `InputField`.
 

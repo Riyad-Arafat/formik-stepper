@@ -9,7 +9,6 @@ import {
 } from "../FieldFeedback.tsx";
 
 interface PropTypes extends InputFieldProps {
-  type?: React.HTMLInputTypeAttribute;
   inline?: boolean;
   floating?: boolean;
   disabled?: boolean;

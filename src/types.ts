@@ -16,6 +16,7 @@ export type ComponentProps = {
 };
 
 export type InputFieldProps = {
+  type?: React.HTMLInputTypeAttribute;
   floating?: boolean;
   component?: (props: ComponentProps) => React.JSX.Element;
 } & FieldProps;

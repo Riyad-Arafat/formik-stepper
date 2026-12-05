@@ -105,6 +105,12 @@ and receive navigation state as render props.
 
 ### InputField Props
 
+Use `type="number"` for a numeric input. Formik stores numeric entries as numbers and uses `""` when the input is cleared.
+
+```jsx
+<InputField name="quantity" label="Quantity" type="number" min={0} step={0.5} />
+```
+
 | Property      | Type        | Default Value    | Description                                                      |
 | ------------- | ----------- | ---------------- | ---------------------------------------------------------------- |
 | `type`        | String      | `text`           | [Input Types](https://www.w3schools.com/tags/att_input_type.asp) |
