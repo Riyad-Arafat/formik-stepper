@@ -1,20 +1,8 @@
 import {
   FormikConfig,
-  FormikErrors,
-  FormikTouched,
   FormikValues,
 } from "formik";
 import React from "react";
-
-export interface Validateprops {
-  errors: FormikErrors<FormikValues>;
-  setTouched: (
-    touched: FormikTouched<FormikValues>,
-    shouldValidate?: boolean
-  ) => void;
-  setFieldError: (field: string, message: string | undefined) => void;
-  currentStep: Exclude<React.ReactNode, boolean | null | undefined>;
-}
 
 export type StepTransitionDirection = "next" | "previous";
 
@@ -167,6 +155,7 @@ export interface FormikButtonsProps {
   renderNavigation?: (props: NavigationRenderProps) => React.ReactNode;
   onTransitionError?: (failure: StepTransitionFailure) => void;
   renderTransitionError?: (props: TransitionErrorRenderProps) => React.ReactNode;
+  /** @deprecated Completion is managed by FormikStepper. */
   onSubmissionSuccess?: () => void;
 }
 

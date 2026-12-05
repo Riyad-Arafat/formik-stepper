@@ -12,9 +12,9 @@ The `demos/` application is a v2 reference and must remain unchanged until the c
 
 - [x] Task 1 — Public API: **complete** (v2 migration fixture deferred to Task 5)
 - [x] Task 2 — Validation and recovery: **complete**
-- [x] Task 3 — Default UI system: **complete** (visual gallery and browser screenshots deferred to Task 5)
+- [x] Task 3 — Default UI system: **complete** (visual gallery and responsive browser verification complete)
 - [x] Task 4 — Accessibility contract: **complete** (manual screen-reader smoke test retained as a release gate)
-- [x] Task 5 — Packaging and documentation: **complete** (responsive screenshot verification retained as a release gate)
+- [x] Task 5 — Packaging and documentation: **complete** (responsive screenshot verification complete)
 - [ ] Task 6 — Release: **in progress** (CI, release gates, and playbook implemented; external migration and publishing remain)
 
 ### Post-plan enhancement batches
@@ -22,8 +22,9 @@ The `demos/` application is a v2 reference and must remain unchanged until the c
 - [x] Shared accessible field feedback, helper text, required, disabled, and read-only states.
 - [x] Add `TextAreaField`, `NumberField`, and `SwitchField` with tests, styles, documentation, and packed-consumer coverage.
 - [x] Expand the documentation playground with every field, validation behavior, theme and surface controls, and synchronized copyable code.
-- [ ] Add dedicated playground scenarios for branching, async guards and recovery, persistence, controlled navigation, headless render slots, and empty/completion states.
-- [ ] Split field-level package entry points before adding another bundled field batch; the runtime JavaScript budget currently has 401 B of headroom.
+- [x] Add dedicated playground scenarios for branching, async guards and recovery, persistence, controlled navigation, headless render slots, and empty/completion states.
+- [x] Extend shared floating-label behavior to numeric, textarea, and select controls while preserving operability and accessible labels.
+- [x] Split all seven fields into direct package entry points and replace the aggregate size gate with default-entry and per-field dependency-closure budgets.
 
 ## Product direction
 
@@ -137,7 +138,7 @@ Make multi-step validation reliable for synchronous, asynchronous, and server-ba
 
 ## Task 3: Deliver the v3 default UI system
 
-**Status: complete.** The default indicator supports numbered, progress, compact, and vertical variants. The tokenized styling foundation covers semantic state colors and surfaces, spacing, radii, motion, focus, control sizing, responsive rail collapse, reduced motion, and forced-colors mode. Pending navigation, validation and transition failures, completion, and empty workflows have customizable default states. Consumers can scope a branded implementation through `formClassName` or set tokens through `formStyle`. Default semantic colors pass automated WCAG AA contrast calculations. The visual gallery and browser screenshot matrix remain intentionally deferred to Task 5 so the `demos/` boundary is preserved.
+**Status: complete.** The default indicator supports numbered, progress, compact, and vertical variants. The tokenized styling foundation covers semantic state colors and surfaces, spacing, radii, motion, focus, control sizing, responsive rail collapse, reduced motion, and forced-colors mode. Pending navigation, validation and transition failures, completion, and empty workflows have customizable default states. Consumers can scope a branded implementation through `formClassName` or set tokens through `formStyle`. Default semantic colors pass automated WCAG AA contrast calculations. The standalone documentation workbench passes responsive browser verification at 375 px, 768 px, 1024 px, and 1440 px without modifying `demos/`.
 
 ### Goal
 
@@ -200,7 +201,7 @@ Ensure the default component is accessible and custom renderers have a clear sem
 
 ## Task 5: Modernize package architecture and documentation
 
-**Status: complete.** The package builds bundled ESM with declarations and explicit root, core, default UI, persistence, and CSS entry points. Source imports name their real `.ts` and `.tsx` files for maintainability; TypeScript rewrites JavaScript output and a focused build step rewrites declaration-only output to native-ESM `.js` specifiers. JavaScript imports no longer load CSS implicitly, enabling SSR-safe and headless imports. A repeatable package smoke test verifies every export target, server-side ESM imports, explicit CSS loading, native-ESM declaration specifiers, React 19-compatible `React.JSX` types, and initial runtime/core size budgets. Fresh React 18 and React 19 fixtures install the packed tarball, compile its public declarations, resolve its subpath exports, and server-render the default stepper. The React 19 fixture uses `skipLibCheck` only because Formik 2.4.6 still exposes the removed global `JSX` namespace; formik-stepper declarations are scanned independently and its public usage is compiled in the fixture. The v2-to-v3 migration guide and API matrix document the required stable IDs, CSS entry change, indicator/completion behavior, optional APIs, and why step-ID migration is intentionally manual. Draft release notes enumerate breaking changes and prerelease work. The package-size report compares the current artifact with the published v2.2.5 tarball and records both JavaScript savings and intentional CSS growth. A standalone documentation workbench under `docs/playground` renders the real v3 components with live workflow, indicator, theme, and integration-code controls for onboarding, checkout, application, and profile examples. Its production build is verified independently without modifying `demos/`. Browser screenshot verification remains explicitly open in the release checklist because no browser automation surface was available during this batch.
+**Status: complete.** The package builds bundled ESM with declarations and explicit root, core, default UI, persistence, and CSS entry points. Source imports name their real `.ts` and `.tsx` files for maintainability; TypeScript rewrites JavaScript output and a focused build step rewrites declaration-only output to native-ESM `.js` specifiers. JavaScript imports no longer load CSS implicitly, enabling SSR-safe and headless imports. A repeatable package smoke test verifies every export target, server-side ESM imports, explicit CSS loading, native-ESM declaration specifiers, React 19-compatible `React.JSX` types, and initial runtime/core size budgets. Fresh React 18 and React 19 fixtures install the packed tarball, compile its public declarations, resolve its subpath exports, and server-render the default stepper. The React 19 fixture uses `skipLibCheck` only because Formik 2.4.6 still exposes the removed global `JSX` namespace; formik-stepper declarations are scanned independently and its public usage is compiled in the fixture. The v2-to-v3 migration guide and API matrix document the required stable IDs, CSS entry change, indicator/completion behavior, optional APIs, and why step-ID migration is intentionally manual. Draft release notes enumerate breaking changes and prerelease work. The package-size report compares the current artifact with the published v2.2.5 tarball and records both JavaScript savings and intentional CSS growth. A standalone documentation workbench under `docs/playground` renders the real v3 components with live workflow, indicator, theme, and integration-code controls for onboarding, checkout, application, and profile examples. Its production build and responsive browser matrix are verified independently without modifying `demos/`.
 
 ### Goal
 
@@ -231,7 +232,7 @@ Make v3 easy to adopt, efficient to ship, and practical to migrate to.
 
 ## Task 6: Release v3 safely
 
-**Status: in progress.** Local and CI release gates now cover lint, tests, package construction, documentation build, and packed React 18/19 consumers. The release playbook defines alpha, beta, release-candidate, stable, rollback, migration-feedback, and draft v2-support procedures. Publishing, manual accessibility/responsive verification, and representative external migrations remain.
+**Status: in progress.** Local and CI release gates now cover lint, tests, package construction, documentation build, packed React 18/19 consumers, and the documented default, headless, themed, conditional, and asynchronous examples. The release playbook defines alpha, beta, release-candidate, stable, rollback, migration-feedback, and draft v2-support procedures. Publishing, manual accessibility/responsive verification, and representative external migrations remain.
 
 ### Goal
 
@@ -269,9 +270,9 @@ Validate v3 with real v2 consumers before making it the supported major version.
 ## Release verification checklist
 
 - [x] React 18 and React 19 consumer fixtures pass.
-- [ ] Default, headless, themed, conditional, and asynchronous examples pass.
+- [x] Default, headless, themed, conditional, and asynchronous examples pass.
 - [ ] Keyboard and screen-reader smoke checks pass.
-- [ ] Responsive visual checks pass.
+- [x] Responsive visual checks pass. Evidence: `docs/v3-responsive-verification.md`.
 - [x] Published package tarball installs cleanly.
 - [x] Bundle-size budget passes.
 - [x] v2 migration guide and breaking-change matrix are complete.

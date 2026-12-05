@@ -2,11 +2,12 @@
 
 # dependencies
 /node_modules
+/.yarn/install-state.gz
 /dist
 /.pnp
 .pnp.js
 package-lock.json
-
+.yarn
 # testing
 /coverage
 

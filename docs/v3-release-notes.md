@@ -93,18 +93,16 @@ There is no automatic step-ID codemod. Generating positional IDs would undermine
 
 ## Accessibility
 
-The default UI includes semantic step navigation, `aria-current`, a persistent live region, actionable validation summaries, linked field errors, keyboard-operable password controls, focus restoration, reduced-motion handling, and forced-colors support.
+The default UI includes semantic step navigation, `aria-current`, a persistent live region, actionable validation summaries, linked field errors, keyboard-operable password controls, 44 px interactive targets, focus restoration, reduced-motion handling, and forced-colors support.
 
 Custom render slots must retain the contracts described in [v3-accessibility.md](./v3-accessibility.md).
 
 ## Package size
 
-The current v3 artifact ships 31,599 B of runtime JavaScript, 3.9% less than the published v2.2.5 artifact by the same shipped-file measurement. Default CSS grows to cover the v3 field, state, responsive, theme, and accessibility systems. See [v3-package-size.md](./v3-package-size.md) for the methodology and budgets.
+The current v3 default entry has a 33,420 B dependency closure, while direct field imports range up to 6,513 B. Seven field subpaths let consumers avoid loading unrelated controls. Default CSS grows to cover the v3 field, state, responsive, theme, and accessibility systems. See [v3-package-size.md](./v3-package-size.md) for the methodology and budgets.
 
 ## Known prerelease work
 
-- Complete the documentation playground and visual gallery.
-- Run the responsive screenshot matrix.
 - Complete manual screen-reader verification.
 - Migrate representative v2 applications during the alpha/beta cycle.
 - Finalize the v2 support window before the stable release.

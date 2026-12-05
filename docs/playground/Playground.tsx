@@ -12,6 +12,7 @@ import {
 import { FormikStep } from "../../src/fromikForm/FormikStep.tsx";
 import { FormikStepper } from "../../src/fromikForm/FormikStepper.tsx";
 import type { StepIndicatorVariant } from "../../src/fromikForm/types.ts";
+import { WorkflowExamples } from "./WorkflowExamples.tsx";
 
 type ThemeId = "ink" | "harbor" | "plum";
 type FieldLayout = "stacked" | "floating";
@@ -342,6 +343,8 @@ export const Playground = () => {
             </div>
             <pre tabIndex={0}><code>{snippet}</code></pre>
           </section>
+
+          <WorkflowExamples />
         </section>
       </div>
     </main>

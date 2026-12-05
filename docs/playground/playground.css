@@ -23,7 +23,7 @@ button, select { cursor: pointer; }
   padding: .75rem clamp(1rem, 4vw, 3.5rem);
 }
 .workbench__header p { color: #b9c6bd; font-size: .875rem; margin: 0; }
-.workbench__brand { align-items: center; color: inherit; display: flex; gap: .75rem; text-decoration: none; }
+.workbench__brand { align-items: center; color: inherit; display: flex; gap: .75rem; min-height: 2.75rem; text-decoration: none; }
 .workbench__brand strong { color: #b8e986; font-weight: 600; }
 .workbench__mark {
   align-items: center;
@@ -139,8 +139,43 @@ button, select { cursor: pointer; }
 .code-panel__bar { align-items: center; border-bottom: 1px solid #3b4940; display: flex; justify-content: space-between; padding: .85rem 1rem; }
 .code-panel__bar p { color: #9fb0a4; font-size: .75rem; margin: 0 0 .2rem; }
 .code-panel__bar h3 { font-size: .95rem; margin: 0; }
-.code-panel__bar button { background: #b8e986; border: 0; border-radius: .35rem; color: #17211c; font-size: .85rem; font-weight: 750; min-height: 2.5rem; padding: .45rem .8rem; }
+.code-panel__bar button { background: #b8e986; border: 0; border-radius: .35rem; color: #17211c; font-size: .85rem; font-weight: 750; min-height: 2.75rem; padding: .45rem .8rem; }
 .code-panel pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .8rem; line-height: 1.65; margin: 0; max-height: 34rem; overflow: auto; padding: 1.25rem; }
+
+.workflow-gallery { margin: 3.5rem auto 0; max-width: 64rem; }
+.workflow-gallery__heading { align-items: end; display: flex; gap: 1.5rem; justify-content: space-between; }
+.workflow-gallery__heading h2 { font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -.04em; margin: 0; }
+.workflow-gallery__heading p:not(.preview__status) { color: #58665d; line-height: 1.5; margin: .4rem 0 0; }
+.workflow-gallery__tabs { display: flex; flex-wrap: wrap; gap: .5rem; }
+.workflow-gallery__tabs button {
+  background: #fff;
+  border: 1px solid #aebbb1;
+  border-radius: 999px;
+  color: #26332b;
+  min-height: 2.75rem;
+  padding: .55rem .85rem;
+}
+.workflow-gallery__tabs button[aria-pressed="true"] { background: #17211c; border-color: #17211c; color: #fff; }
+.workflow-gallery__canvas { background: #fff; border: 1px solid #bcc7be; border-radius: .75rem; margin-top: 1rem; padding: clamp(1rem, 4vw, 2.5rem); }
+.behavior-example { margin: 0 auto; max-width: 42rem; }
+.behavior-example__note { background: #eef3ed; border-left: 3px solid #53705c; color: #34483a; line-height: 1.5; margin-bottom: 1.5rem; padding: .75rem 1rem; }
+.behavior-example__review { color: #526057; line-height: 1.6; }
+.behavior-example__result { align-items: center; display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; padding: 1rem; }
+.behavior-example__result button { background: #17211c; border: 0; border-radius: .4rem; color: #fff; min-height: 2.75rem; padding: .55rem .85rem; }
+.behavior-example__tools { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+.behavior-example__tools button, .custom-navigation button, .custom-empty button { background: #fff; border: 1px solid #aebbb1; border-radius: .4rem; color: #26332b; min-height: 2.75rem; padding: .55rem .85rem; }
+.behavior-example__tools button[aria-pressed="true"] { background: #dfe9df; border-color: #617c67; }
+.custom-indicator { align-items: center; display: flex; justify-content: space-between; margin-bottom: .5rem; }
+.custom-indicator span { color: #526057; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .8rem; }
+.behavior-example progress { accent-color: #3155d9; inline-size: 100%; }
+.custom-navigation { display: flex; gap: .75rem; justify-content: space-between; margin-top: 1rem; }
+.custom-navigation button:last-child { background: #17211c; border-color: #17211c; color: #fff; margin-left: auto; }
+.custom-navigation button:disabled { cursor: not-allowed; opacity: .5; }
+.custom-empty { align-items: center; border: 1px dashed #93a097; border-radius: .5rem; display: flex; flex-direction: column; gap: .5rem; padding: 2rem 1rem; text-align: center; }
+.custom-empty span { color: #526057; }
+.workflow-gallery__code { background: #f6f8f5; border: 1px solid #c9d1cb; border-radius: .5rem; margin-top: .75rem; overflow: hidden; }
+.workflow-gallery__code summary { cursor: pointer; font-weight: 700; min-height: 2.75rem; padding: .75rem 1rem; }
+.workflow-gallery__code pre { border-top: 1px solid #c9d1cb; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .8rem; line-height: 1.65; margin: 0; max-height: 24rem; overflow: auto; padding: 1rem; }
 
 button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible, pre:focus-visible {
   outline: 3px solid #3155d9;
@@ -166,6 +201,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   .controls, .preview { padding: 1.25rem 1rem; }
   .theme-options { grid-template-columns: 1fr; }
   .preview__heading { align-items: flex-start; flex-direction: column; gap: .75rem; }
+  .workflow-gallery__heading { align-items: flex-start; flex-direction: column; }
   .preview__canvas { border-radius: .5rem; padding: 1rem; }
   .code-panel__bar { align-items: flex-start; gap: 1rem; }
 }

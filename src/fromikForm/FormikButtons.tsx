@@ -1,6 +1,5 @@
 import React, { useCallback, useMemo, useState } from "react";
 import {
-  FormikErrors,
   FormikValues,
   useFormikContext,
   validateYupSchema,
@@ -12,7 +11,7 @@ import {
   StepTransitionGuard,
   TransitionErrorRenderProps,
 } from "./types.ts";
-import { getStepValidationErrors, validate } from "./utils.ts";
+import { getStepValidationErrors } from "./utils.ts";
 
 class TransitionLock {
   private active = false;
@@ -92,7 +91,6 @@ export const FormikButtons = ({
   renderNavigation,
   onTransitionError,
   renderTransitionError,
-  onSubmissionSuccess,
 }: FormikButtonsProps) => {
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [failedAction, setFailedAction] = useState<{
@@ -103,11 +101,9 @@ export const FormikButtons = ({
   const transitionLock = useMemo(() => new TransitionLock(), []);
   const {
     validateForm,
-    setTouched,
-    setFieldError,
+    setFieldTouched,
     setErrors,
     submitForm,
-    setSubmitting,
     isSubmitting: submitting,
     values,
   } = useFormikContext<FormikValues>();
@@ -195,25 +191,16 @@ export const FormikButtons = ({
       setIsTransitioning(true);
       setFailedAction(null);
       try {
-        const errors: FormikErrors<FormikValues> = await validateCurrentStep();
-        const isValid = validate({
-          errors,
-          setTouched,
-          setFieldError,
-          currentStep,
-        });
-
-        if (!isValid) {
-          onValidationFailure?.(getStepValidationErrors(errors, currentStep));
-          return;
+        const errors = await validateCurrentStep();
+        const stepErrors = getStepValidationErrors(errors, currentStep);
+        for (const { field } of stepErrors) {
+          void setFieldTouched(field, true, false);
         }
-
-        onValidationFailure?.([]);
+        onValidationFailure?.(stepErrors);
+        if (stepErrors.length > 0) return;
 
         if (isLastStep) {
-          setSubmitting(true);
           await submitForm();
-          onSubmissionSuccess?.();
         } else if (
           targetNextStepId &&
           (await runGuard(beforeNext, "next", targetNextStepId))
@@ -238,13 +225,10 @@ export const FormikButtons = ({
       currentStepId,
       targetNextStepId,
       onValidationFailure,
-      onSubmissionSuccess,
       recordFailure,
       runGuard,
-      setFieldError,
+      setFieldTouched,
       goToStep,
-      setSubmitting,
-      setTouched,
       submitForm,
       submitting,
       transitionLock,

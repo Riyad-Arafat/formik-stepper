@@ -66,6 +66,8 @@ import {
   TextAreaField,
 } from "formik-stepper/default";
 import { DraftPersistence } from "formik-stepper/persistence";
+import { InputField as DirectInputField } from "formik-stepper/fields/input";
+import { SelectField as DirectSelectField } from "formik-stepper/fields/select";
 
 assert.equal(typeof StepperProvider, "function");
 assert.equal(typeof useStepper, "function");
@@ -74,6 +76,8 @@ assert.equal(typeof NumberField, "object");
 assert.equal(typeof SwitchField, "object");
 assert.equal(typeof TextAreaField, "object");
 assert.equal(typeof DraftPersistence, "function");
+assert.equal(typeof DirectInputField, "object");
+assert.equal(typeof DirectSelectField, "object");
 
 const markup = renderToString(
   React.createElement(
@@ -102,6 +106,7 @@ const typeFixture = `
 import type {
   FormikStepperProps,
   NumberFieldProps,
+  SelectFieldProps,
   SwitchFieldProps,
   TextAreaFieldProps,
 } from "formik-stepper/default";
@@ -116,15 +121,23 @@ const adapter: StepperDraftAdapter = {
 const initialStep: FormikStepperProps["initialStepId"] = "account";
 const goToStep: StepperContextValue["goToStep"] = () => undefined;
 const numberField: NumberFieldProps = {
+  floating: true,
   label: "Quantity",
   name: "quantity",
   step: 0.5,
 };
 const switchField: SwitchFieldProps = { name: "notifications", label: "Notifications" };
 const textAreaField: TextAreaFieldProps = {
+  floating: true,
   label: "Notes",
   name: "notes",
   rows: 6,
+};
+const selectField: SelectFieldProps = {
+  floating: true,
+  label: "Country",
+  name: "country",
+  options: [{ label: "Egypt", value: "eg" }],
 };
 
 void adapter;
@@ -133,6 +146,7 @@ void goToStep;
 void numberField;
 void switchField;
 void textAreaField;
+void selectField;
 `;
 
 try {

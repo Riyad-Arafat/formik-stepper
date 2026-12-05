@@ -17,13 +17,14 @@ The JavaScript totals are shipped-file measurements. Consumer bundlers may remov
 
 | Measurement | v2.2.5 | v3 current | Change |
 | --- | ---: | ---: | ---: |
-| Packed npm tarball | 13,595 B | 20,288 B | +6,693 B (+49.2%) |
-| Unpacked npm package | 53,905 B | 83,358 B | +29,453 B (+54.6%) |
-| Runtime JavaScript | 32,872 B | 31,599 B | −1,273 B (−3.9%) |
-| Default CSS | 5,696 B | 23,576 B | +17,880 B (+313.9%) |
-| Package entries | 43 | 41 | −2 |
+| Packed npm tarball | 13,595 B | 21,809 B | +8,214 B (+60.4%) |
+| Unpacked npm package | 53,905 B | 88,544 B | +34,639 B (+64.3%) |
+| Default UI JavaScript footprint | 32,872 B | 33,420 B | +548 B (+1.7%) |
+| All shipped JavaScript | 32,872 B | 34,677 B | +1,805 B (+5.5%) |
+| Default CSS | 5,696 B | 24,063 B | +18,367 B (+322.5%) |
+| Package entries | 43 | 51 | +8 |
 
-The packed and unpacked package is larger because v3 publishes more declarations, explicit subpath entry points, richer default UI styles, and accessibility states. Runtime JavaScript is smaller because Vite bundles shared implementation into optimized chunks instead of publishing every TypeScript output module independently.
+The packed and unpacked package is larger because v3 publishes more declarations, seven direct field subpaths, richer default UI styles, and accessibility states. The default compatibility entry has a small shared-chunk overhead, while consumers can now import one field without loading every other default field.
 
 CSS growth is intentional but should remain visible. The v3 styles cover semantic tokens, four indicator variants, validation and transition states, responsive rail behavior, 44px controls, completion and empty states, reduced motion, and forced-colors support. Consumers using only `formik-stepper/core` load none of this CSS automatically.
 
@@ -33,17 +34,18 @@ The repeatable `yarn test:package` check currently enforces:
 
 | Budget | Current | Limit |
 | --- | ---: | ---: |
-| All shipped runtime JavaScript | 31,599 B | 32,000 B |
+| Default entry dependency closure | 33,420 B | 34,000 B |
+| Largest direct field closure (`fields/select`) | 6,513 B | 7,000 B |
 | `core.js` entry | 115 B | 512 B |
 
-The aggregate runtime limit leaves 401 B (1.3%) headroom after adding the v3 field system and the new textarea, numeric, and switch controls. Further bundled field growth should first split field-level package entry points rather than silently raising the aggregate limit. Raising either limit requires updating this document with the reason and reviewing the consumer impact.
+The size gate now measures consumer dependency closures instead of summing mutually exclusive entry shims. The default entry has 580 B of headroom, while every direct field must remain below 7 KB. The select entry is currently largest because its read-only mode reuses `InputField` in addition to React Select integration. All shipped JavaScript is still reported (34,677 B) but is not a consumer download path.
 
 The core entry imports only the shared workflow context chunk and does not import the default UI, React Select, persistence implementation, or CSS. This is the primary size-sensitive path for custom interfaces.
 
 ## Release interpretation
 
 - The v3 default experience ships more CSS in exchange for the planned state, responsive, theme, and accessibility coverage.
-- The v3 runtime JavaScript total remains below the published v2 total and below the automated budget.
+- The default compatibility footprint remains close to v2 while direct field imports provide substantially narrower paths.
 - Headless consumers have a dedicated narrow entry and opt into styles explicitly.
 - The React 18 and React 19 packed-consumer fixtures verify the measured artifact rather than repository source aliases.
 
