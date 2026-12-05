@@ -1,7 +1,9 @@
+// typescript-eslint uses the TypeScript 6 JS API. Builds use @typescript/native.
 import tseslint from "@typescript-eslint/eslint-plugin";
 import tsParser from "@typescript-eslint/parser";
 import react from "eslint-plugin-react";
 import reactHooks from "eslint-plugin-react-hooks";
+import reactPackage from "react/package.json" with { type: "json" };
 
 export default [
   {
@@ -23,7 +25,8 @@ export default [
     },
     settings: {
       react: {
-        version: "detect",
+        // Automatic detection calls getFilename(), removed in ESLint 10.
+        version: reactPackage.version,
       },
     },
     rules: {
