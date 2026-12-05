@@ -1,84 +1,48 @@
 import React from "react";
-import { StepValidationError, Validateprops } from "./types.ts";
+import { getIn, type FormikErrors, type FormikValues } from "formik";
+import type { StepValidationError } from "./types.ts";
 
-type Parent = Exclude<React.ReactNode, boolean | null | undefined>;
 type NamedElementProps = {
   children?: React.ReactNode;
   name?: string;
 };
 
 /**
- * Recursively retrieves the names of all valid React elements within a parent element.
+ * Collects unique field names from the rendered step's JSX.
  *
- * @param parent - The parent React node to extract names from.
- * @returns An array of names of the valid React elements.
+ * @param parent - The step or child nodes to inspect.
+ * @param names - The field names accumulated in their first occurrence order.
  */
-export const getNames = (parent: Parent): string[] => {
-  let names: string[] = [];
-  if (React.isValidElement<NamedElementProps>(parent)) {
-    const childrenArray = React.Children.toArray(parent.props.children);
+function collectFieldNames(parent: React.ReactNode, names: Set<string>): void {
+  React.Children.forEach(parent, (child) => {
+    if (!React.isValidElement<NamedElementProps>(child)) return;
 
-    if (parent.props.name) {
-      return [parent.props.name];
+    if (child.props.name) {
+      names.add(child.props.name);
+      return;
     }
 
-    if (childrenArray.length > 0) {
-      childrenArray.forEach((child) => {
-        const newNames = getNames(child as Parent);
-        names = [...names, ...newNames];
-      });
-    }
-  }
-  return names;
-};
-
-export const getStepValidationErrors = (
-  errors: Validateprops["errors"],
-  currentStep: Validateprops["currentStep"]
-): StepValidationError[] =>
-  getNames(currentStep).flatMap((field) => {
-    const error = errors[field];
-    return error ? [{ field, message: String(error) }] : [];
+    collectFieldNames(child.props.children, names);
   });
+}
 
 /**
- * Validates the current step of a Formik form.
+ * Finds error messages for the current step, including nested Formik paths.
  *
- * @param errors - The errors object from Formik.
- * @param setTouched - The Formik setTouched function.
- * @param setFieldError - The Formik setFieldError function.
- * @param currentStep - The current step React element.
- * @returns A boolean indicating whether the current step is valid.
+ * @param errors - Formik's validation errors for the current values.
+ * @param currentStep - The step whose fields should be checked.
+ * @returns One error per invalid field, in field order.
  */
-export const validate = ({
-  errors,
-  setTouched,
-  setFieldError,
-  currentStep,
-}: Validateprops): boolean => {
-  if (errors && Object.keys(errors).length > 0) {
-    let valid = true;
-    const touchedFields: Record<string, any> = {};
-    const names: string[] = getNames(currentStep);
+export function getStepValidationErrors(
+  errors: FormikErrors<FormikValues>,
+  currentStep: React.ReactNode,
+): StepValidationError[] {
+  if (Object.keys(errors).length === 0) return [];
 
-    names.forEach((nameField) => {
-      if (errors[nameField]) {
-        valid = false;
-        touchedFields[nameField] = errors[nameField];
-      } else {
-        setFieldError(nameField, "");
-      }
-    });
-
-    if (valid) {
-      setTouched({}, false);
-      return true;
-    } else {
-      setTouched(touchedFields, false);
-      return false;
-    }
-  } else {
-    setTouched({}, false);
-    return true;
-  }
-};
+  const names = new Set<string>();
+  collectFieldNames(currentStep, names);
+  return Array.from(names).flatMap((field) => {
+    const message = getIn(errors, field);
+    return typeof message === "string" && message ? [{ field, message }] : [];
+  });
+}

@@ -36,6 +36,7 @@ const getSteps = (children: React.ReactNode): FormikStepElement[] => {
 
 interface FormikStepperContentProps {
   steps: FormikStepElement[];
+  isComplete: boolean;
   formClassName?: string;
   formStyle?: React.CSSProperties;
   nextButton?: FormikStepperProps["nextButton"];
@@ -58,6 +59,7 @@ interface FormikStepperContentProps {
 
 const FormikStepperContent = ({
   steps,
+  isComplete,
   formClassName,
   formStyle,
   nextButton,
@@ -81,7 +83,6 @@ const FormikStepperContent = ({
   const { values } = useFormikContext<FormikValues>();
   const [validationErrors, setValidationErrors] = useState<StepValidationError[]>([]);
   const [isTransitionPending, setIsTransitionPending] = useState(false);
-  const [isComplete, setIsComplete] = useState(false);
   const currentStep = steps[activeStepIndex];
   const targetNextStepId =
     nextStepId?.(values) ?? steps[activeStepIndex + 1]?.props.id;
@@ -192,7 +193,6 @@ const FormikStepperContent = ({
             renderNavigation={renderNavigation}
             onTransitionError={onTransitionError}
             renderTransitionError={renderTransitionError}
-            onSubmissionSuccess={() => setIsComplete(true)}
           />
         </>
       )}
@@ -224,8 +224,10 @@ export const FormikStepper: React.FC<FormikStepperProps> = ({
     renderTransitionError,
     renderCompletion,
     renderEmpty,
+    onSubmit,
     ...props
   }) => {
+    const [isComplete, setIsComplete] = useState(false);
     const draft = useMemo(() => draftAdapter?.load() ?? null, [draftAdapter]);
     const steps = useMemo(() => React.Children.toArray(children), [children]);
     const stepElements = useMemo(() => getSteps(steps), [steps]);
@@ -236,7 +238,7 @@ export const FormikStepper: React.FC<FormikStepperProps> = ({
 
     if (stepElements.length === 0) {
       return (
-        <Formik {...props} initialValues={draft?.values ?? props.initialValues}>
+        <Formik {...props} onSubmit={onSubmit} initialValues={draft?.values ?? props.initialValues}>
           <Form
             className={["fs-form", formClassName].filter(Boolean).join(" ")}
             style={formStyle}
@@ -252,7 +254,14 @@ export const FormikStepper: React.FC<FormikStepperProps> = ({
     }
 
     return (
-      <Formik {...props} initialValues={draft?.values ?? props.initialValues}>
+      <Formik
+        {...props}
+        initialValues={draft?.values ?? props.initialValues}
+        onSubmit={async (values, helpers) => {
+          await onSubmit(values, helpers);
+          setIsComplete(true);
+        }}
+      >
         <StepperProvider
           steps={stepDefinitions}
           initialStepId={initialStepId ?? draft?.activeStepId}
@@ -261,6 +270,7 @@ export const FormikStepper: React.FC<FormikStepperProps> = ({
         >
           <FormikStepperContent
             steps={stepElements}
+            isComplete={isComplete}
             formClassName={formClassName}
             formStyle={formStyle}
             nextButton={nextButton}

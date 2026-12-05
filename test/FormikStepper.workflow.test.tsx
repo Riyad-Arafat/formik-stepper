@@ -8,7 +8,7 @@ import {
   waitFor,
 } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { Field } from "formik";
+import { Field, type FieldProps } from "formik";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { FormikStep } from "../src/fromikForm/FormikStep";
 import { FormikStepper } from "../src/fromikForm/FormikStepper";
@@ -17,6 +17,52 @@ import { StepperDraftAdapter } from "../src/fromikForm/types";
 afterEach(cleanup);
 
 describe("FormikStepper v3 workflow behavior", () => {
+  it("blocks navigation and marks a nested array field as touched", async () => {
+    render(
+      <FormikStepper
+        initialValues={{ addresses: [{ city: "" }] }}
+        onSubmit={vi.fn()}
+        validate={() => ({ addresses: [{ city: "Enter a city" }] })}
+      >
+        <FormikStep id="address">
+          <Field name="addresses[0].city">
+            {({ field, meta }: FieldProps<string>) => (
+              <input {...field} aria-label="City" aria-invalid={meta.touched && !!meta.error} />
+            )}
+          </Field>
+        </FormikStep>
+        <FormikStep id="review">Review step</FormikStep>
+      </FormikStepper>,
+    );
+
+    await userEvent.click(screen.getByRole("button", { name: "Next" }));
+
+    expect(screen.getByRole("link", { name: "Enter a city" })).toBeTruthy();
+    expect(screen.getByRole("textbox", { name: "City" }).getAttribute("aria-invalid")).toBe("true");
+    expect(screen.queryByText("Review step")).toBeNull();
+  });
+
+  it("keeps the form open when Formik blocks submission", async () => {
+    const onSubmit = vi.fn().mockResolvedValue(undefined);
+
+    render(
+      <FormikStepper
+        initialValues={{ email: "" }}
+        onSubmit={onSubmit}
+        validate={() => ({ email: "Enter an email" })}
+      >
+        <FormikStep id="review">Review step</FormikStep>
+      </FormikStepper>,
+    );
+
+    await userEvent.click(screen.getByRole("button", { name: "Submit" }));
+
+    await waitFor(() => expect(screen.getByRole("button", { name: "Submit" })).toHaveProperty("disabled", false));
+    expect(onSubmit).not.toHaveBeenCalled();
+    expect(screen.queryByText("Completed")).toBeNull();
+    expect(screen.getByText("Review step")).toBeTruthy();
+  });
+
   it("shows completion only after submission resolves", async () => {
     let finishSubmission: () => void = () => undefined;
     const onSubmit = vi.fn(
