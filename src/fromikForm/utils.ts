@@ -1,7 +1,11 @@
 import React from "react";
-import { Validateprops } from "./types";
+import { StepValidationError, Validateprops } from "./types.ts";
 
 type Parent = Exclude<React.ReactNode, boolean | null | undefined>;
+type NamedElementProps = {
+  children?: React.ReactNode;
+  name?: string;
+};
 
 /**
  * Recursively retrieves the names of all valid React elements within a parent element.
@@ -9,9 +13,9 @@ type Parent = Exclude<React.ReactNode, boolean | null | undefined>;
  * @param parent - The parent React node to extract names from.
  * @returns An array of names of the valid React elements.
  */
-const getNames = (parent: Parent): string[] => {
+export const getNames = (parent: Parent): string[] => {
   let names: string[] = [];
-  if (React.isValidElement(parent)) {
+  if (React.isValidElement<NamedElementProps>(parent)) {
     const childrenArray = React.Children.toArray(parent.props.children);
 
     if (parent.props.name) {
@@ -27,6 +31,15 @@ const getNames = (parent: Parent): string[] => {
   }
   return names;
 };
+
+export const getStepValidationErrors = (
+  errors: Validateprops["errors"],
+  currentStep: Validateprops["currentStep"]
+): StepValidationError[] =>
+  getNames(currentStep).flatMap((field) => {
+    const error = errors[field];
+    return error ? [{ field, message: String(error) }] : [];
+  });
 
 /**
  * Validates the current step of a Formik form.
@@ -58,14 +71,14 @@ export const validate = ({
     });
 
     if (valid) {
-      setTouched({});
+      setTouched({}, false);
       return true;
     } else {
-      setTouched(touchedFields);
+      setTouched(touchedFields, false);
       return false;
     }
   } else {
-    setTouched({});
+    setTouched({}, false);
     return true;
   }
 };

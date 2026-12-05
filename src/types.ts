@@ -4,23 +4,24 @@ import React from "react";
 export type FieldProps = {
   [key: string]: any;
   name: string;
-  label: string;
+  label: React.ReactNode;
   labelColor?: `#${string}`;
+  helperText?: React.ReactNode;
 };
 
 export type ComponentProps = {
   field: FieldInputProps<any>;
   meta: FieldMetaProps<any>;
-  label: string;
+  label: React.ReactNode;
 };
 
 export type InputFieldProps = {
   floating?: boolean;
-  component?: (props: ComponentProps) => JSX.Element;
+  component?: (props: ComponentProps) => React.JSX.Element;
 } & FieldProps;
 
 export type RadioFieldProps = {
-  component?: (props: ComponentProps) => JSX.Element;
+  component?: (props: ComponentProps) => React.JSX.Element;
   style?: React.CSSProperties;
   options: {
     label: string;
@@ -31,8 +32,10 @@ export type RadioFieldProps = {
 } & FieldProps;
 
 export type SelectFieldProps = {
+  floating?: boolean;
+  readOnly?: boolean;
   readonly?: boolean;
   isMulti?: boolean;
   options: any[];
-  component?: (props: ComponentProps) => JSX.Element;
+  component?: (props: ComponentProps) => React.JSX.Element;
 } & FieldProps;
