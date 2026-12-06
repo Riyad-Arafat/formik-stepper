@@ -133,7 +133,6 @@ jobs:
         uses: actions/setup-node@v6
         with:
           node-version: '26'
-          registry-url: https://registry.npmjs.org
           package-manager-cache: false
 
       - name: Download verified tarball
@@ -171,7 +170,11 @@ jobs:
 
       - name: Publish verified tarball
         if: env.ALREADY_PUBLISHED == 'false'
-        run: npm publish "./formik-stepper-${RELEASE_VERSION}.tgz" --tag "$DIST_TAG" --access public
+        # Let npm authenticate through GitHub OIDC without a placeholder npm token.
+        run: |
+          npm publish "./formik-stepper-${RELEASE_VERSION}.tgz" \
+            --registry https://registry.npmjs.org \
+            --tag "$DIST_TAG" --access public --loglevel verbose
 
       - name: Confirm npm integrity and dist-tag
         run: |

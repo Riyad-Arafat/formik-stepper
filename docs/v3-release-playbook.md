@@ -93,6 +93,8 @@ Configure npm Trusted Publishing for the existing `formik-stepper` package. Sele
 
 If publication succeeds and a later job fails, rerun the failed job. An existing npm version can be reused in the verification step only if its integrity and expected dist-tag match. A conflicting Git tag, different npm artifact, or changed dist-tag requires investigation before retrying.
 
+If npm returns `ENEEDAUTH` or `E404` on the publish request, check the Trusted Publisher entry on the npm package. The entry must match the owner, repository, filename, environment, and permitted action above. The **Publish verified tarball** step logs npm's OIDC exchange result. If you changed the workflow itself, start a new run from the updated `master`.
+
 For stable v3, enter `3.0.0` after the package manifest has that version and the stable release gates have passed.
 
 ## Representative migration feedback
