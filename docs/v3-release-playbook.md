@@ -81,30 +81,18 @@ CI repeats the local quality gates and packed-consumer tests in separate jobs on
 
 Manual VoiceOver and NVDA results are still needed. Record the OS, browser, screen reader version, and result for step announcements, validation links, async failure and retry, Dismiss focus restoration, and completion.
 
-## Publish procedure
+## GitHub Actions release
 
-Set the version in `package.json` if it differs from the intended unused prerelease version. Run the release gate, then build the tarball and complete the artifact checks against that file.
+Configure npm Trusted Publishing for the existing `formik-stepper` package. Select GitHub Actions, owner `Riyad-Arafat`, repository `formik-stepper`, and workflow filename `release.yml`. Enable the `npm publish` permission and leave the environment name empty. The workflow uses GitHub OIDC. See [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers/).
 
-```bash
-yarn verify:release
-npm pack
-```
+1. Set the intended version in `package.json` and merge the release commit into `master`.
+2. Open **Actions → Release npm package → Run workflow**. Select `master` and enter the exact version. Leave **Publish to npm and create a GitHub release** unchecked to build, verify, and download the tarball without changing npm or GitHub releases.
+3. To release, run the workflow from `master` with the same version and enable the publish option. The workflow verifies the tarball it publishes. Alpha, beta, and RC versions use npm `next`. Stable versions use npm `latest`.
+4. Check the workflow summary and the npm package page. GitHub creates the matching `v<version>` release from the verified commit after npm returns the expected tarball integrity and dist-tag.
 
-Publish the reviewed tarball after all alpha gates pass.
+If publication succeeds and a later job fails, rerun the failed job. An existing npm version can be reused in the verification step only if its integrity and expected dist-tag match. A conflicting Git tag, different npm artifact, or changed dist-tag requires investigation before retrying.
 
-```bash
-npm publish ./formik-stepper-3.0.0-alpha.0.tgz --tag next
-```
-
-Immediately after publishing:
-
-1. Inspect `npm view formik-stepper@3.0.0-alpha.0 --json`.
-2. Install by exact version into a fresh directory; do not validate only through the `next` tag.
-3. Confirm `npm view formik-stepper dist-tags --json` keeps v2 on `latest` throughout alpha, beta, and RC.
-4. Create the matching Git commit and annotated tag only after the npm artifact is confirmed.
-5. Record verification evidence and known limitations in the GitHub release.
-
-For stable release, publish `3.0.0` with `latest` only after the RC artifact has completed all release gates.
+For stable v3, enter `3.0.0` after the package manifest has that version and the stable release gates have passed.
 
 ## Representative migration feedback
 

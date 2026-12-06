@@ -149,29 +149,22 @@ void textAreaField;
 void selectField;
 `;
 
-try {
+function packPackage() {
   mkdirSync(packageDirectory, { recursive: true });
-  mkdirSync(npmCache, { recursive: true });
-
   const packOutput = run(
     "npm",
-    [
-      "pack",
-      "--json",
-      "--pack-destination",
-      packageDirectory,
-      "--cache",
-      npmCache,
-    ],
+    ["pack", "--json", "--pack-destination", packageDirectory, "--cache", npmCache],
     projectRoot,
   );
   const packResult = JSON.parse(packOutput);
-  const packMetadata = Array.isArray(packResult)
-    ? packResult[0]
-    : Object.values(packResult)[0];
+  const packMetadata = Array.isArray(packResult) ? packResult[0] : Object.values(packResult)[0];
   assert.ok(packMetadata?.filename, "npm pack did not report a tarball filename");
-  const { filename } = packMetadata;
-  const tarball = resolve(packageDirectory, filename);
+  return resolve(packageDirectory, packMetadata.filename);
+}
+
+try {
+  mkdirSync(npmCache, { recursive: true });
+  const tarball = process.argv[2] ? resolve(process.argv[2]) : packPackage();
 
   for (const fixture of fixtures) {
     const fixtureDirectory = resolve(temporaryRoot, fixture.name);
