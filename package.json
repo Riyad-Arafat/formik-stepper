@@ -161,5 +161,8 @@
   },
   "bugs": {
     "url": "https://github.com/Riyad-Arafat/formik-stepper/issues"
+  },
+  "resolutions": {
+    "tar": "^8.1.3"
   }
 }
