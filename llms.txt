@@ -6,7 +6,7 @@ Use it for checkout, onboarding, registration, and application forms that need s
 
 ## Version and integration
 
-- Stable v3 starts at `formik-stepper@3.0.0` on npm. Install with `npm install formik-stepper@^3.0.0 formik@^2.4.6`. Check npm dist-tags for the current stable version.
+- Stable v3 starts at `formik-stepper@3.0.0` on npm. Install with `npm install formik-stepper@^3.0.0`. Check npm dist-tags for the current stable version.
 - v3 requires React 18 or 19, the matching React DOM major, and Formik ^2.4.6. It ships native ESM and TypeScript declarations.
 - Import `FormikStepper`, `FormikStep`, and field components from `formik-stepper` or `formik-stepper/default`. Import `formik-stepper/styles.css` for the default styles.
 - Import `StepperProvider` and `useStepper` from `formik-stepper/core` for a custom UI. Import `DraftPersistence` from `formik-stepper/persistence` for adapter-backed drafts.

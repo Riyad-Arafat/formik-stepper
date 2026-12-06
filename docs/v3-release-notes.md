@@ -3,7 +3,7 @@
 Released December 6, 2026. Formik Stepper 3.0.0 is available on npm as `latest`. [npm package](https://www.npmjs.com/package/formik-stepper/v/3.0.0) · [GitHub release](https://github.com/Riyad-Arafat/formik-stepper/releases/tag/v3.0.0)
 
 ```bash
-npm install formik-stepper@^3.0.0 formik@^2.4.6
+npm install formik-stepper@^3.0.0
 ```
 
 Formik Stepper v3 turns the library into an accessible, themeable workflow component while keeping the familiar Formik composition. It adds stable workflow identity, guarded navigation, conditional flows, explicit persistence, render slots, responsive indicator variants, and package entry points for both default and headless consumers.

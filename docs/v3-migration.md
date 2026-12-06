@@ -5,7 +5,7 @@ Formik Stepper v3 keeps the familiar `FormikStepper` and `FormikStep` compositio
 Upgrade to [stable v3](https://www.npmjs.com/package/formik-stepper/v/3.0.0) when you are ready to apply the changes below.
 
 ```bash
-npm install formik-stepper@^3.0.0 formik@^2.4.6
+npm install formik-stepper@^3.0.0
 ```
 
 ## Migration checklist
