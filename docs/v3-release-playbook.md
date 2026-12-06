@@ -18,6 +18,7 @@ Do not reuse a published version. Increment the prerelease number for every arti
 Run the complete release gate from a clean checkout:
 
 ```bash
+npm install --global corepack@0.36.0
 corepack enable
 yarn install --immutable
 yarn verify:release
@@ -31,7 +32,7 @@ yarn verify:release
 4. Documentation playground production build.
 5. Packed-tarball installation, declaration compilation, export resolution, and SSR rendering under React 18 and React 19.
 
-CI repeats the local quality gates and packed-consumer tests in separate jobs on Node.js 22.
+CI repeats the local quality gates and packed-consumer tests in separate jobs on Node.js 26.
 
 ## Alpha checklist
 
