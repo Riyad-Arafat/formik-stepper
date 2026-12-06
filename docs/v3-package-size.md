@@ -1,11 +1,11 @@
 # Formik Stepper v3 Package-Size Baseline
 
-This document records the initial v3 package budgets and compares them with the published `formik-stepper@2.2.5` artifact. It is a release reference, not a claim about the final application bundle produced by every consumer toolchain.
+This document compares the published v2.2.5 and v3.0.0 artifacts and records the v3 size budgets. Application bundle size depends on the imports and bundler.
 
 ## Measurement method
 
 - v2 source: the `formik-stepper@2.2.5` tarball downloaded from npm.
-- v3 source: the local tarball produced by `npm pack --dry-run` after `yarn build`.
+- v3 source: the published [formik-stepper@3.0.0](https://www.npmjs.com/package/formik-stepper/v/3.0.0) tarball, verified against the release workflow artifact.
 - Runtime JavaScript: the sum of all shipped `.js` files under `dist`.
 - CSS: the sum of the concrete default field and stepper stylesheets. The 55-byte v3 aggregate `styles.css` file only contains two `@import` statements and is included in the displayed v3 CSS total.
 - Package sizes: npm's packed and unpacked metadata.
@@ -15,14 +15,14 @@ The JavaScript totals are shipped-file measurements. Consumer bundlers may remov
 
 ## Baseline comparison
 
-| Measurement | v2.2.5 | v3 current | Change |
+| Measurement | v2.2.5 | v3.0.0 | Change |
 | --- | ---: | ---: | ---: |
-| Packed npm tarball | 13,595 B | 22,334 B | +8,739 B (+64.3%) |
-| Unpacked npm package | 53,905 B | 89,502 B | +35,597 B (+66.0%) |
+| Packed npm tarball | 13,595 B | 24,316 B | +10,721 B (+78.9%) |
+| Unpacked npm package | 53,905 B | 93,876 B | +39,971 B (+74.2%) |
 | Default UI JavaScript footprint | 32,872 B | 33,333 B | +461 B (+1.4%) |
 | All shipped JavaScript | 32,872 B | 34,511 B | +1,639 B (+5.0%) |
 | Default CSS | 5,696 B | 24,068 B | +18,372 B (+322.5%) |
-| Package entries | 43 | 51 | +8 |
+| Package entries | 43 | 52 | +9 |
 
 The packed and unpacked package is larger because v3 publishes more declarations, seven direct field subpaths, richer default UI styles, and accessibility states. The default compatibility entry has a small shared-chunk overhead, while consumers can now import one field without loading every other default field.
 
@@ -49,4 +49,4 @@ The core entry imports only the shared workflow context chunk and does not impor
 - Headless consumers have a dedicated narrow entry and opt into styles explicitly.
 - The React 18 and React 19 packed-consumer fixtures verify the measured artifact rather than repository source aliases.
 
-Re-run the measurements immediately before each prerelease because chunk output and npm metadata can change with implementation or dependency updates.
+Re-run the measurements before each release because chunk output and npm metadata can change with implementation or dependency updates.

@@ -4,7 +4,7 @@
 
 [**Explore the live playground**](https://riyad-arafat.github.io/formik-stepper/) to try multi-step forms, experiment with themes and validation, or build your own form and export the React code.
 
-React 18 and 19 and Formik 2.4 are supported in v3. See the [v3 migration guide](https://github.com/Riyad-Arafat/formik-stepper/blob/master/docs/v3-migration.md), [field reference](https://github.com/Riyad-Arafat/formik-stepper/blob/master/docs/v3-fields.md), and [plain-text documentation index](https://raw.githubusercontent.com/Riyad-Arafat/formik-stepper/master/llms.txt).
+[Formik Stepper 3.0.0](https://www.npmjs.com/package/formik-stepper/v/3.0.0) is the stable v3 release. It supports React 18 and 19 and Formik ^2.4.6. See the [v3 migration guide](https://github.com/Riyad-Arafat/formik-stepper/blob/master/docs/v3-migration.md), [field reference](https://github.com/Riyad-Arafat/formik-stepper/blob/master/docs/v3-fields.md), and [plain-text documentation index](https://raw.githubusercontent.com/Riyad-Arafat/formik-stepper/master/llms.txt).
 
 ## Playground and form builder
 
@@ -18,18 +18,18 @@ In GitHub, set **Settings → Pages → Build and deployment → Source** to **G
 
 ## Installation
 
-When the v3 prerelease is available on npm, install it from the `next` channel with React 18 or 19, matching React DOM, and Formik 2.4. During the prerelease cycle, `latest` tracks v2.
+Install stable v3 with React 18 or 19, matching React DOM, and Formik `^2.4.6`. If you are upgrading from 2.2.5, follow the [v2-to-v3 migration guide](https://github.com/Riyad-Arafat/formik-stepper/blob/master/docs/v3-migration.md).
 
 Using npm:
 
 ```bash
-npm install formik-stepper@next formik@^2.4.6
+npm install formik-stepper@^3.0.0 formik@^2.4.6
 ```
 
 Using yarn:
 
 ```bash
-yarn add formik-stepper@next formik@^2.4.6
+yarn add formik-stepper@^3.0.0 formik@^2.4.6
 ```
 
 ## Two-step example

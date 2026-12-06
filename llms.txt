@@ -6,7 +6,7 @@ Use it for checkout, onboarding, registration, and application forms that need s
 
 ## Version and integration
 
-- Check the npm dist-tags before installing. Use `formik-stepper@next` for the v3 prerelease when that tag is available. During the prerelease cycle, `latest` tracks v2.
+- Stable v3 starts at `formik-stepper@3.0.0` on npm. Install with `npm install formik-stepper@^3.0.0 formik@^2.4.6`. Check npm dist-tags for the current stable version.
 - v3 requires React 18 or 19, the matching React DOM major, and Formik ^2.4.6. It ships native ESM and TypeScript declarations.
 - Import `FormikStepper`, `FormikStep`, and field components from `formik-stepper` or `formik-stepper/default`. Import `formik-stepper/styles.css` for the default styles.
 - Import `StepperProvider` and `useStepper` from `formik-stepper/core` for a custom UI. Import `DraftPersistence` from `formik-stepper/persistence` for adapter-backed drafts.
@@ -15,6 +15,7 @@ Use it for checkout, onboarding, registration, and application forms that need s
 ## Reference
 
 - [npm package](https://www.npmjs.com/package/formik-stepper): Published versions, dist-tags, and install metadata.
+- [v3.0.0 release](https://github.com/Riyad-Arafat/formik-stepper/releases/tag/v3.0.0): Stable release and source tag.
 - [README](https://raw.githubusercontent.com/Riyad-Arafat/formik-stepper/master/README.md): Installation, a complete two-step example, and public props.
 - [v3 migration guide](https://raw.githubusercontent.com/Riyad-Arafat/formik-stepper/master/docs/v3-migration.md): API changes, stable step IDs, and the stylesheet import path.
 - [Field reference](https://raw.githubusercontent.com/Riyad-Arafat/formik-stepper/master/docs/v3-fields.md): Built-in controls and their value shapes.

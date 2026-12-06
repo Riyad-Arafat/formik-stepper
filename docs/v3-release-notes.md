@@ -1,6 +1,10 @@
-# Formik Stepper 3.0.0-alpha.0
+# Formik Stepper 3.0.0
 
-The v3 alpha is intended for the npm `next` channel. The stable release will use the `latest` channel.
+Released December 6, 2026. Formik Stepper 3.0.0 is available on npm as `latest`. [npm package](https://www.npmjs.com/package/formik-stepper/v/3.0.0) · [GitHub release](https://github.com/Riyad-Arafat/formik-stepper/releases/tag/v3.0.0)
+
+```bash
+npm install formik-stepper@^3.0.0 formik@^2.4.6
+```
 
 Formik Stepper v3 turns the library into an accessible, themeable workflow component while keeping the familiar Formik composition. It adds stable workflow identity, guarded navigation, conditional flows, explicit persistence, render slots, responsive indicator variants, and package entry points for both default and headless consumers.
 
@@ -90,7 +94,7 @@ Formik 2.4.6 still references the global `JSX` namespace in its own declarations
 
 ## Migration
 
-Follow [v3-migration.md](./v3-migration.md) for the full API matrix, examples, conditional navigation, persistence guidance, custom renderer responsibilities, and pre-release verification checklist.
+Follow [v3-migration.md](./v3-migration.md) for the full API matrix, examples, conditional navigation, persistence guidance, custom renderer responsibilities, and migration verification checklist.
 
 There is no automatic step-ID codemod. Generating positional IDs would undermine stable workflow identity, so consumers must choose meaningful IDs during migration.
 
@@ -104,8 +108,6 @@ Custom render slots must retain the contracts described in [v3-accessibility.md]
 
 The current v3 default entry has a 33,333 B dependency closure, while direct field imports range up to 6,453 B. Seven field subpaths let consumers avoid loading unrelated controls. Default CSS grows to cover the v3 field, state, responsive, theme, and accessibility systems. See [v3-package-size.md](./v3-package-size.md) for the methodology and budgets.
 
-## Known prerelease work
+## Release verification
 
-- Complete manual screen-reader verification.
-- Migrate representative v2 applications during the alpha/beta cycle.
-- Finalize the v2 support window before the stable release.
+The release workflow passed lint, unit and workflow tests, package checks, the docs build, and packed-consumer tests on React 18 and 19. The registry tarball matched the artifact tested in CI. Manual VoiceOver and NVDA results and external migration feedback are still undocumented. The proposed v2 support window remains unconfirmed.

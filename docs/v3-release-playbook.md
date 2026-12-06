@@ -2,6 +2,10 @@
 
 This playbook defines the release sequence for v3. It prepares commands and decision gates but does not authorize publishing. Every npm publish and dist-tag change is a deliberate maintainer action.
 
+## Stable 3.0.0 release record
+
+Version 3.0.0 was published on December 6, 2026 on npm's `latest` tag. The [release workflow](https://github.com/Riyad-Arafat/formik-stepper/actions/runs/47703849192) verified React 18 and 19 consumers, confirmed the registry tarball integrity, and created the [GitHub release](https://github.com/Riyad-Arafat/formik-stepper/releases/tag/v3.0.0). See the [published artifact measurements](./v3-package-size.md) and [release notes](./v3-release-notes.md).
+
 ## Release channels
 
 | Stage | Version example | npm tag | Entry criteria | Exit criteria |
@@ -34,7 +38,7 @@ yarn verify:release
 
 CI repeats the local quality gates and packed-consumer tests in separate jobs on Node.js 26.
 
-## Alpha checklist
+## Prerelease checklist
 
 ### Artifact
 
@@ -70,7 +74,7 @@ CI repeats the local quality gates and packed-consumer tests in separate jobs on
 - [ ] Confirm the React/Formik compatibility table.
 - [ ] Confirm every playground snippet compiles when copied into a fresh consumer.
 
-## 3.0.0-alpha.0 verification
+## Historical verification of the 3.0.0-alpha.0 candidate
 
 | Gate | Evidence |
 | --- | --- |
@@ -95,7 +99,7 @@ If publication succeeds and a later job fails, rerun the failed job. An existing
 
 If npm returns `ENEEDAUTH` or `E404` on the publish request, check the Trusted Publisher entry on the npm package. The entry must match the owner, repository, filename, environment, and permitted action above. The **Publish verified tarball** step logs npm's OIDC exchange result. If you changed the workflow itself, start a new run from the updated `master`.
 
-For stable v3, enter `3.0.0` after the package manifest has that version and the stable release gates have passed.
+For the next release, select a new version and confirm it is unused on npm. If npm is still validating an accepted publish, wait for the version and tag to appear before rerunning the failed verification job.
 
 ## Representative migration feedback
 
@@ -117,15 +121,13 @@ An issue is a release blocker when it can cause data loss, duplicate submission,
 
 ## v2 support window
 
-Recommended policy for approval before stable v3:
-
-- Keep v2 on the npm `latest` tag until v3 stable is published.
+v3.0.0 replaced v2 on the npm `latest` tag. Consumers who need v2 can install `formik-stepper@2.2.5` explicitly. The following support policy is proposed:
 - Provide six months of critical compatibility and security fixes after the v3 stable date.
 - Do not add new features to v2 during that window.
-- Publish the exact end date in the stable v3 release notes and v2 README.
+- Record the support end date in the release notes after maintainer approval.
 - After the window, accept security reports but handle fixes according to severity and feasibility.
 
-This policy is a draft until the maintainer confirms the stable release date and support commitment.
+The stable release date is known. The maintainer has yet to confirm the proposed support commitment.
 
 ## Rollback and deprecation
 

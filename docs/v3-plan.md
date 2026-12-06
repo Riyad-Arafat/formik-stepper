@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This document is the working reference for Formik Stepper v3. It defines the product direction, delivery order, technical contracts, quality gates, and release criteria for a deliberate breaking release.
+This document records the product direction, delivery order, technical contracts, and verification for Formik Stepper v3. [Version 3.0.0](https://github.com/Riyad-Arafat/formik-stepper/releases/tag/v3.0.0) was published on December 6, 2026.
 
 ## Implementation boundary
 
@@ -13,9 +13,9 @@ The v3 playground and form builder under `docs/playground` provide the interacti
 - [x] Task 1 — Public API: **complete** (v2 migration fixture deferred to Task 5)
 - [x] Task 2 — Validation and recovery: **complete**
 - [x] Task 3 — Default UI system: **complete** (visual gallery and responsive browser verification complete)
-- [x] Task 4 — Accessibility contract: **complete** (manual screen-reader smoke test retained as a release gate)
+- [x] Task 4 — Accessibility contract: **complete** (manual screen-reader results remain undocumented)
 - [x] Task 5 — Packaging and documentation: **complete** (responsive screenshot verification complete)
-- [ ] Task 6 — Release: **in progress** (CI, release gates, and playbook implemented; external migration and publishing remain)
+- [x] Task 6 — Release: **published** (stable 3.0.0 on npm; external migration feedback and manual screen-reader results remain undocumented)
 
 ### Post-plan enhancement batches
 
@@ -169,7 +169,7 @@ Ship a responsive, polished default experience that works in product forms and r
 
 ## Task 4: Make accessibility a first-class contract
 
-**Status: complete.** The default indicator uses navigation and ordered-list semantics, exposes the current step with `aria-current`, and announces complete, current, upcoming, error, and pending states without relying on color. One persistent atomic live region announces step changes, validation outcomes, pending work, and completion without competing status regions. Validation summaries receive focus after failed navigation and each error links back to and focuses its invalid field. Async transition failures focus their actionable alert, while Dismiss restores focus to the triggering action. Built-in controls connect visible and programmatic errors. The custom-renderer contract is documented in `docs/v3-accessibility.md`; keyboard-only flows and axe-core checks cover default, error, and completion states. Manual screen-reader testing remains a release verification gate rather than an implementation blocker.
+**Status: complete.** The default indicator uses navigation and ordered-list semantics, exposes the current step with `aria-current`, and announces complete, current, upcoming, error, and pending states without relying on color. One persistent atomic live region announces step changes, validation outcomes, pending work, and completion without competing status regions. Validation summaries receive focus after failed navigation and each error links back to and focuses its invalid field. Async transition failures focus their actionable alert, while Dismiss restores focus to the triggering action. Built-in controls connect visible and programmatic errors. The custom-renderer contract is documented in `docs/v3-accessibility.md`; keyboard-only flows and axe-core checks cover default, error, and completion states. Manual VoiceOver and NVDA results remain undocumented.
 
 ### Goal
 
@@ -201,7 +201,7 @@ Ensure the default component is accessible and custom renderers have a clear sem
 
 ## Task 5: Modernize package architecture and documentation
 
-**Status: complete.** The package builds bundled ESM with declarations and explicit root, core, default UI, persistence, and CSS entry points. Source imports name their real `.ts` and `.tsx` files for maintainability; TypeScript rewrites JavaScript output and a focused build step rewrites declaration-only output to native-ESM `.js` specifiers. JavaScript imports no longer load CSS implicitly, enabling SSR-safe and headless imports. A repeatable package smoke test verifies every export target, server-side ESM imports, explicit CSS loading, native-ESM declaration specifiers, React 19-compatible `React.JSX` types, and initial runtime/core size budgets. Fresh React 18 and React 19 fixtures install the packed tarball, compile its public declarations, resolve its subpath exports, and server-render the default stepper. The React 19 fixture uses `skipLibCheck` only because Formik 2.4.6 still exposes the removed global `JSX` namespace; formik-stepper declarations are scanned independently and its public usage is compiled in the fixture. The v2-to-v3 migration guide and API matrix document the required stable IDs, CSS entry change, indicator/completion behavior, optional APIs, and why step-ID migration is intentionally manual. Draft release notes enumerate breaking changes and prerelease work. The package-size report compares the current artifact with the published v2.2.5 tarball and records both JavaScript savings and intentional CSS growth. A standalone documentation workbench under `docs/playground` renders the real v3 components with live workflow, indicator, theme, and integration-code controls for onboarding, checkout, application, and profile examples. Its production build and responsive browser matrix are verified independently.
+**Status: complete.** The package builds bundled ESM with declarations and explicit root, core, default UI, persistence, and CSS entry points. Source imports name their real `.ts` and `.tsx` files for maintainability; TypeScript rewrites JavaScript output and a focused build step rewrites declaration-only output to native-ESM `.js` specifiers. JavaScript imports no longer load CSS implicitly, enabling SSR-safe and headless imports. A repeatable package smoke test verifies every export target, server-side ESM imports, explicit CSS loading, native-ESM declaration specifiers, React 19-compatible `React.JSX` types, and initial runtime/core size budgets. Fresh React 18 and React 19 fixtures install the packed tarball, compile its public declarations, resolve its subpath exports, and server-render the default stepper. The React 19 fixture uses `skipLibCheck` only because Formik 2.4.6 still exposes the removed global `JSX` namespace; formik-stepper declarations are scanned independently and its public usage is compiled in the fixture. The v2-to-v3 migration guide and API matrix document the required stable IDs, CSS entry change, indicator/completion behavior, optional APIs, and why step-ID migration is intentionally manual. The stable release notes enumerate breaking changes and migration steps. The package-size report compares the current artifact with the published v2.2.5 tarball and records both JavaScript savings and intentional CSS growth. A standalone documentation workbench under `docs/playground` renders the real v3 components with live workflow, indicator, theme, and integration-code controls for onboarding, checkout, application, and profile examples. Its production build and responsive browser matrix are verified independently.
 
 ### Goal
 
@@ -232,13 +232,13 @@ Make v3 easy to adopt, efficient to ship, and practical to migrate to.
 
 ## Task 6: Release v3 safely
 
-**Status: in progress.** Local and CI release gates now cover lint, tests, package construction, documentation build, packed React 18/19 consumers, and the documented default, headless, themed, conditional, and asynchronous examples. The release playbook defines alpha, beta, release-candidate, stable, rollback, migration-feedback, and draft v2-support procedures. Publishing, manual accessibility/responsive verification, and representative external migrations remain.
+**Status: published.** The [release workflow](https://github.com/Riyad-Arafat/formik-stepper/actions/runs/47703849192) verified the packed React 18 and 19 consumers, matched the npm tarball integrity, and created the GitHub release. The browser matrix is [documented](./v3-responsive-verification.md). Manual VoiceOver and NVDA results, external migration feedback, and a confirmed v2 support window remain open.
 
 ### Goal
 
-Validate v3 with real v2 consumers before making it the supported major version.
+Verify package installation and document the upgrade from v2. Continue collecting migration feedback after release.
 
-### Implementation steps
+### Original release plan
 
 1. Publish an alpha with the new API and default UI.
 2. Recruit representative v2 consumers for migration feedback.
@@ -271,7 +271,8 @@ Validate v3 with real v2 consumers before making it the supported major version.
 
 - [x] React 18 and React 19 consumer fixtures pass.
 - [x] Default, headless, themed, conditional, and asynchronous examples pass.
-- [ ] Keyboard and screen-reader smoke checks pass.
+- [x] Browser keyboard checks pass.
+- [ ] Record manual VoiceOver and NVDA results.
 - [x] Responsive visual checks pass. Evidence: `docs/v3-responsive-verification.md`.
 - [x] Published package tarball installs cleanly.
 - [x] Bundle-size budget passes.

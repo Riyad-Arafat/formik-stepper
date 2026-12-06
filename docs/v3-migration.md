@@ -2,9 +2,15 @@
 
 Formik Stepper v3 keeps the familiar `FormikStepper` and `FormikStep` composition, but makes workflow identity, styling, and package boundaries explicit. This guide targets applications using v2.2.5.
 
+Upgrade to [stable v3](https://www.npmjs.com/package/formik-stepper/v/3.0.0) when you are ready to apply the changes below.
+
+```bash
+npm install formik-stepper@^3.0.0 formik@^2.4.6
+```
+
 ## Migration checklist
 
-1. Confirm the application uses React 18 or 19, matching `react-dom`, and Formik 2.4.
+1. Confirm the application uses React 18 or 19, matching `react-dom`, and Formik `^2.4.6`.
 2. Add a stable, unique `id` to every `FormikStep`.
 3. Replace the v2 deep CSS import with `formik-stepper/styles.css`.
 4. Decide whether the default indicator should remain visible. In v3 it is visible by default; use `withStepperLine={false}` to hide it.

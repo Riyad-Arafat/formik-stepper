@@ -1,6 +1,6 @@
 # Formik Stepper v3 Accessibility Contract
 
-This document defines the semantics that custom renderers must preserve. The default UI implements these requirements automatically.
+This document defines the semantics that custom renderers must preserve. The default UI in [Formik Stepper 3.0.0](https://www.npmjs.com/package/formik-stepper/v/3.0.0) implements these requirements automatically. See the [browser verification record](./v3-responsive-verification.md) for keyboard coverage and manual screen-reader status.
 
 ## Step indicator
 

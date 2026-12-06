@@ -1,6 +1,6 @@
 # Formik Stepper v3 Fields
 
-The bundled fields provide a consistent Formik binding and accessible default presentation. They are optional: applications can use any Formik-compatible controls inside `FormikStep`.
+The fields in [Formik Stepper 3.0.0](https://www.npmjs.com/package/formik-stepper/v/3.0.0) provide a consistent Formik binding and accessible default presentation. They are optional: applications can use any Formik-compatible controls inside `FormikStep`.
 
 ```tsx
 import {
