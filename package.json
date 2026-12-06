@@ -2,7 +2,7 @@
   "name": "formik-stepper",
   "description": "React and TypeScript library for multi-step Formik forms, with accessible form controls, conditional steps, validation, and draft persistence.",
   "packageManager": "yarn@4.19.0",
-  "version": "3.0.0-alpha.0",
+  "version": "3.0.0",
   "homepage": "https://github.com/Riyad-Arafat/formik-stepper#playground-and-form-builder",
   "repository": {
     "type": "git",
