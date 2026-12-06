@@ -217,11 +217,16 @@ describe("FormikStepper v3 workflow behavior", () => {
   });
 
   it("restores focus to the triggering action after dismissing a transition failure", async () => {
+    let rejectTransition: (error: Error) => void = () => undefined;
+    const beforeNext = vi.fn(
+      () => new Promise<boolean>((_resolve, reject) => { rejectTransition = reject; }),
+    );
+
     render(
       <FormikStepper
         initialValues={{}}
         onSubmit={vi.fn()}
-        beforeNext={() => Promise.reject(new Error("Try again later"))}
+        beforeNext={beforeNext}
       >
         <FormikStep id="first">First step</FormikStep>
         <FormikStep id="second">Second step</FormikStep>
@@ -230,10 +235,16 @@ describe("FormikStepper v3 workflow behavior", () => {
 
     const next = screen.getByRole("button", { name: "Next" });
     await userEvent.click(next);
+    await waitFor(() => expect(beforeNext).toHaveBeenCalledTimes(1));
+    next.blur();
+    await act(async () => rejectTransition(new Error("Try again later")));
     const alert = await screen.findByRole("alert");
 
     expect(document.activeElement).toBe(alert);
-    await userEvent.click(screen.getByRole("button", { name: "Dismiss" }));
+    await userEvent.click(screen.getByRole("button", { name: "Retry" }));
+    await waitFor(() => expect(beforeNext).toHaveBeenCalledTimes(2));
+    await act(async () => rejectTransition(new Error("Still unavailable")));
+    await userEvent.click(await screen.findByRole("button", { name: "Dismiss" }));
     expect(document.activeElement).toBe(next);
   });
 

@@ -77,11 +77,12 @@ const codeFor = ({ accent, controlSize, fieldLayout, radius, stepSurface, tint, 
   tint: string;
   validation: boolean;
   variant: StepIndicatorVariant;
-}) => `import {
+}) => `import type { CSSProperties } from "react";
+import {
   CheckBoxField, FormikStep, FormikStepper, InputField,
   NumberField, RadioField, SelectField, SwitchField, TextAreaField,
 } from "formik-stepper/default";
-import "formik-stepper/styles.css";
+${validation ? 'import type { FormikErrors, FormikValues } from "formik";\n' : ""}import "formik-stepper/styles.css";
 
 const initialValues = ${JSON.stringify(initialValues, null, 2)};
 
@@ -93,8 +94,8 @@ const planOptions = [
   { label: "Scale", value: "scale" },
 ];
 
-const validate = (values) => {
-  const errors = {};
+${validation ? `const validate = (values: FormikValues) => {
+  const errors: FormikErrors<FormikValues> = {};
   if (!values.fullName?.trim()) errors.fullName = "Enter your full name.";
   if (!values.email?.includes("@")) errors.email = "Enter a valid email address.";
   if ((values.password?.length ?? 0) < 8) errors.password = "Use at least 8 characters.";
@@ -106,38 +107,42 @@ const validate = (values) => {
   return errors;
 };
 
-const stepStyle = ${stepSurface === "plain" ? "{}" : `{ background: "${stepSurface === "tinted" ? tint : "#ffffff"}", padding: "24px", border: "1px solid #cbd2dd", borderRadius: "${radius + 4}px" }`};
+` : ""}const stepStyle = ${stepSurface === "plain" ? "{}" : `{ background: "${stepSurface === "tinted" ? tint : "#ffffff"}", padding: "24px", border: "1px solid #cbd2dd", borderRadius: "${radius + 4}px" }`};
 
-<FormikStepper
-  initialValues={initialValues}
-  indicatorVariant="${variant}"
-  ${validation ? "validate={validate}\n  " : ""}onSubmit={saveWorkspace}
-  formClassName="my-stepper"
-  formStyle={{
-    "--fs-step-current": "${accent}",
-    "--fs-focus-ring": "${accent}",
-    "--fs-button-primary-hover": "${accent}",
-    "--fs-radius-control": "${radius}px",
-    "--fs-control-size": "${controlSize}px",
-  }}
->
-  <FormikStep id="account" label="Account" style={stepStyle}>
-    <InputField name="fullName" label="Full name" required ${fieldLayout === "floating" ? "floating " : ""}/>
-    <InputField name="email" label="Work email" type="email" required />
-    <InputField name="password" label="Password" type="password" required />
-    <NumberField name="seats" label="Team size" min={1} ${fieldLayout === "floating" ? "floating " : ""}/>
-  </FormikStep>
-  <FormikStep id="preferences" label="Preferences" style={stepStyle}>
-    <SelectField name="role" label="Primary role" options={roleOptions} ${fieldLayout === "floating" ? "floating " : ""}/>
-    <SelectField name="tools" label="Tools" options={toolOptions} isMulti ${fieldLayout === "floating" ? "floating " : ""}/>
-    <RadioField name="plan" label="Plan" options={planOptions} />
-    <SwitchField name="updates" label="Product updates" />
-  </FormikStep>
-  <FormikStep id="finish" label="Finish" style={stepStyle}>
-    <TextAreaField name="notes" label="What do you want to build?" maxLength={240} showCharacterCount ${fieldLayout === "floating" ? "floating " : ""}/>
-    <CheckBoxField name="terms" label="I accept the terms" required />
-  </FormikStep>
-</FormikStepper>`;
+export function WorkspaceForm({ onSave }: { onSave: (values: Record<string, unknown>) => Promise<void> }) {
+  return (
+    <FormikStepper
+      initialValues={initialValues}
+      indicatorVariant="${variant}"
+      ${validation ? "validate={validate}\n      " : ""}onSubmit={onSave}
+      formClassName="my-stepper"
+      formStyle={{
+        "--fs-step-current": "${accent}",
+        "--fs-focus-ring": "${accent}",
+        "--fs-button-primary-hover": "${accent}",
+        "--fs-radius-control": "${radius}px",
+        "--fs-control-size": "${controlSize}px",
+      } as CSSProperties}
+    >
+      <FormikStep id="account" label="Account" style={stepStyle}>
+        <InputField name="fullName" label="Full name" required ${fieldLayout === "floating" ? "floating " : ""}/>
+        <InputField name="email" label="Work email" type="email" required />
+        <InputField name="password" label="Password" type="password" required />
+        <NumberField name="seats" label="Team size" min={1} ${fieldLayout === "floating" ? "floating " : ""}/>
+      </FormikStep>
+      <FormikStep id="preferences" label="Preferences" style={stepStyle}>
+        <SelectField name="role" label="Primary role" options={roleOptions} ${fieldLayout === "floating" ? "floating " : ""}/>
+        <SelectField name="tools" label="Tools" options={toolOptions} isMulti ${fieldLayout === "floating" ? "floating " : ""}/>
+        <RadioField name="plan" label="Plan" options={planOptions} />
+        <SwitchField name="updates" label="Product updates" />
+      </FormikStep>
+      <FormikStep id="finish" label="Finish" style={stepStyle}>
+        <TextAreaField name="notes" label="What do you want to build?" maxLength={240} showCharacterCount ${fieldLayout === "floating" ? "floating " : ""}/>
+        <CheckBoxField name="terms" label="I accept the terms" required />
+      </FormikStep>
+    </FormikStepper>
+  );
+}`;
 
 export const Playground = () => {
   const [variant, setVariant] = useState<StepIndicatorVariant>("numbered");
@@ -268,7 +273,7 @@ export const Playground = () => {
             <div>
               <p className="preview__status">Live library specimen</p>
               <h2 id="preview-title">Every field, one workflow</h2>
-              <p>Try Continue with empty fields to inspect validation, focus management, and the error summary.</p>
+              <p>Try Next with empty fields to inspect validation, focus management, and the error summary.</p>
             </div>
             <span className="preview__variant">{variant}</span>
           </div>

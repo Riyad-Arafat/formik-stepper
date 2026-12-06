@@ -28,6 +28,16 @@ class TransitionLock {
   }
 }
 
+/**
+ * Captures focus before pending navigation can disable the active control.
+ *
+ * @returns The focused HTML element, or null when no document or HTML element is available.
+ */
+const getFocusedElement = () =>
+  typeof document !== "undefined" && document.activeElement instanceof HTMLElement
+    ? document.activeElement
+    : null;
+
 interface DefaultTransitionErrorProps extends TransitionErrorRenderProps {
   isPending: boolean;
 }
@@ -138,11 +148,21 @@ export const FormikButtons = ({
     }
   }, [setErrors, stepValidationSchema, validateForm, values]);
 
+  /**
+   * Stores a failed action so it can be retried or dismissed.
+   *
+   * @param error - Rejection or exception from the transition attempt.
+   * @param direction - Direction requested by the action.
+   * @param nextStepId - Step the action attempted to reach.
+   * @param trigger - Element to focus when the user dismisses the failure.
+   * @param submit - Whether retry should submit the form. Defaults to false.
+   */
   const recordFailure = useCallback(
     (
       error: unknown,
       direction: "next" | "previous",
       nextStepId: string,
+      trigger: HTMLElement | null,
       submit = false,
     ) => {
       const failure: StepTransitionFailure = {
@@ -156,11 +176,6 @@ export const FormikButtons = ({
             ? error.message
             : "The step could not be changed. Please try again.",
       };
-      const trigger =
-        typeof document !== "undefined" &&
-        document.activeElement instanceof HTMLElement
-          ? document.activeElement
-          : null;
       setFailedAction({ failure, submit, trigger });
       onTransitionError?.(failure);
     },
@@ -187,8 +202,15 @@ export const FormikButtons = ({
     [currentStepId, values],
   );
 
+  /**
+   * Validates the current step and performs the requested forward action.
+   *
+   * @param isLastStep - Whether to submit instead of moving to the next step.
+   * @param trigger - Element that should regain focus if the user dismisses a failure.
+   * @returns A promise that resolves after validation and the transition attempt finish.
+   */
   const onValidate = useCallback(
-    async (isLastStep: boolean) => {
+    async (isLastStep: boolean, trigger = getFocusedElement()) => {
       if (submitting || !transitionLock.acquire()) return;
 
       setIsTransitioning(true);
@@ -215,6 +237,7 @@ export const FormikButtons = ({
           error,
           "next",
           targetNextStepId ?? currentStepId,
+          trigger,
           isLastStep,
         );
       } finally {
@@ -239,7 +262,13 @@ export const FormikButtons = ({
     ],
   );
 
-  const onPrev = useCallback(async () => {
+  /**
+   * Attempts backward navigation using the configured transition guard.
+   *
+   * @param trigger - Element that should regain focus if the user dismisses a failure.
+   * @returns A promise that resolves after the transition attempt finishes.
+   */
+  const navigatePrevious = useCallback(async (trigger = getFocusedElement()) => {
     if (submitting || !previousStepId || !transitionLock.acquire()) return;
 
     setIsTransitioning(true);
@@ -249,7 +278,7 @@ export const FormikButtons = ({
         goToStep(previousStepId);
       }
     } catch (error) {
-      recordFailure(error, "previous", previousStepId);
+      recordFailure(error, "previous", previousStepId, trigger);
     } finally {
       transitionLock.release();
       setIsTransitioning(false);
@@ -266,6 +295,7 @@ export const FormikButtons = ({
 
   const isPending = isTransitioning || submitting;
   const onNext = useCallback(() => onValidate(false), [onValidate]);
+  const onPrev = useCallback(() => navigatePrevious(), [navigatePrevious]);
   const onSubmit = useCallback(() => onValidate(true), [onValidate]);
   const dismissFailure = useCallback(() => {
     const trigger = failedAction?.trigger;
@@ -275,11 +305,10 @@ export const FormikButtons = ({
   const retryFailure = useCallback(async () => {
     if (!failedAction) return;
     const { direction } = failedAction.failure;
-    const submit = failedAction.submit;
-    setFailedAction(null);
-    if (direction === "previous") await onPrev();
-    else await onValidate(submit);
-  }, [failedAction, onPrev, onValidate]);
+    const { submit, trigger } = failedAction;
+    if (direction === "previous") await navigatePrevious(trigger);
+    else await onValidate(submit, trigger);
+  }, [failedAction, navigatePrevious, onValidate]);
 
   React.useEffect(() => {
     onTransitionPendingChange?.(isPending);
