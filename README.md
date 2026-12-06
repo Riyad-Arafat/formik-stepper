@@ -1,6 +1,8 @@
 # Formik Stepper v3
 
-Build multi-step Formik forms with validation, conditional navigation, and accessible default controls.
+`formik-stepper` is a React and TypeScript library for building multi-step Formik forms. It supports per-step validation, conditional navigation, accessible field controls, and opt-in draft persistence for workflows such as checkout, onboarding, and applications.
+
+React 18 and 19 and Formik 2.4 are supported in v3. See the [v3 migration guide](https://github.com/Riyad-Arafat/formik-stepper/blob/master/docs/v3-migration.md), [field reference](https://github.com/Riyad-Arafat/formik-stepper/blob/master/docs/v3-fields.md), and [plain-text documentation index](https://raw.githubusercontent.com/Riyad-Arafat/formik-stepper/master/llms.txt).
 
 ## Playground and form builder
 
@@ -10,7 +12,7 @@ Start with a blank form or load a template. Add and move fields using buttons an
 
 ## Installation
 
-Install the v3 prerelease from the npm `next` channel with React 18 or 19, matching React DOM, and Formik 2.4.
+When the v3 prerelease is available on npm, install it from the `next` channel with React 18 or 19, matching React DOM, and Formik 2.4. During the prerelease cycle, `latest` tracks v2.
 
 Using npm:
 
@@ -24,15 +26,48 @@ Using yarn:
 yarn add formik-stepper@next formik@^2.4.6
 ```
 
-### Style
+## Two-step example
 
-Import the necessary styles:
-
-```jsx
+```tsx
+import { FormikStep, FormikStepper, InputField } from "formik-stepper";
+import type { FormikStepperProps } from "formik-stepper";
 import "formik-stepper/styles.css";
+
+export function ContactForm({ onSubmit }: { onSubmit: FormikStepperProps["onSubmit"] }) {
+  return (
+    <FormikStepper
+      initialValues={{ fullName: "", email: "" }}
+      validate={({ fullName, email }) => ({
+        ...(!fullName?.trim() && { fullName: "Enter your name." }),
+        ...(!email?.includes("@") && { email: "Enter a valid email address." }),
+      })}
+      onSubmit={onSubmit}
+    >
+      <FormikStep id="name" label="Name">
+        <InputField name="fullName" label="Full name" required />
+      </FormikStep>
+      <FormikStep id="contact" label="Contact">
+        <InputField name="email" label="Email" type="email" required />
+      </FormikStep>
+    </FormikStepper>
+  );
+}
 ```
 
-The default indicator appears when the form has multiple steps. A successful submission displays a completion screen. See the [v2 migration guide](https://github.com/Riyad-Arafat/formik-stepper/blob/master/docs/v3-migration.md) for the upgrade steps.
+Give each step a unique, stable ID. The default indicator appears when the form has multiple steps, and a successful submission displays a completion screen.
+
+## Package entry points
+
+| Import | Use |
+| --- | --- |
+| `formik-stepper` | Default components, built-in fields, and workflow utilities |
+| `formik-stepper/default` | Default stepper and field components |
+| `formik-stepper/core` | Headless state with `StepperProvider` and `useStepper` |
+| `formik-stepper/persistence` | Opt-in draft persistence with a consumer-owned adapter |
+| `formik-stepper/styles.css` | Styles for the default stepper and fields |
+| `formik-stepper/fields/input` | Direct field import, with other field subpaths listed in the field reference |
+
+## API reference
 
 ### FormikStepper Props
 

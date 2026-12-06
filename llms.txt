@@ -1,0 +1,23 @@
+# Formik Stepper
+
+> `formik-stepper` is an MIT-licensed React and TypeScript library for multi-step forms built with Formik. It supports per-step validation, conditional steps, asynchronous navigation guards, accessible default fields, and opt-in draft persistence.
+
+Use it for checkout, onboarding, registration, and application forms that need several steps. The drag-and-drop form builder is a documentation tool that generates React code. Applications import the generated components through the npm package.
+
+## Version and integration
+
+- Check the npm dist-tags before installing. Use `formik-stepper@next` for the v3 prerelease when that tag is available. During the prerelease cycle, `latest` tracks v2.
+- v3 requires React 18 or 19, the matching React DOM major, and Formik ^2.4.6. It ships native ESM and TypeScript declarations.
+- Import `FormikStepper`, `FormikStep`, and field components from `formik-stepper` or `formik-stepper/default`. Import `formik-stepper/styles.css` for the default styles.
+- Import `StepperProvider` and `useStepper` from `formik-stepper/core` for a custom UI. Import `DraftPersistence` from `formik-stepper/persistence` for adapter-backed drafts.
+- Give every `FormikStep` a unique, stable `id`. Pass Formik's `initialValues` and `onSubmit` to `FormikStepper`. Use `navigationRef` with `hideDefaultButtons` for external navigation controls.
+
+## Reference
+
+- [npm package](https://www.npmjs.com/package/formik-stepper): Published versions, dist-tags, and install metadata.
+- [README](https://raw.githubusercontent.com/Riyad-Arafat/formik-stepper/master/README.md): Installation, a complete two-step example, and public props.
+- [v3 migration guide](https://raw.githubusercontent.com/Riyad-Arafat/formik-stepper/master/docs/v3-migration.md): API changes, stable step IDs, and the stylesheet import path.
+- [Field reference](https://raw.githubusercontent.com/Riyad-Arafat/formik-stepper/master/docs/v3-fields.md): Built-in controls and their value shapes.
+- [Compatibility](https://raw.githubusercontent.com/Riyad-Arafat/formik-stepper/master/docs/v3-compatibility.md): React, Formik, and TypeScript support.
+- [Accessibility](https://raw.githubusercontent.com/Riyad-Arafat/formik-stepper/master/docs/v3-accessibility.md): Focus handling, error summaries, and custom renderer requirements.
+- [Playground and form builder](https://github.com/Riyad-Arafat/formik-stepper#playground-and-form-builder): Run the interactive tools locally and export a TSX form.

@@ -1,11 +1,12 @@
 {
   "name": "formik-stepper",
+  "description": "React and TypeScript library for multi-step Formik forms, with accessible form controls, conditional steps, validation, and draft persistence.",
   "packageManager": "yarn@4.19.0",
   "version": "3.0.0-alpha.0",
   "homepage": "https://github.com/Riyad-Arafat/formik-stepper#playground-and-form-builder",
   "repository": {
     "type": "git",
-    "url": "https://github.com/riyadelberkawy/formik-stepper.git"
+    "url": "git+https://github.com/Riyad-Arafat/formik-stepper.git"
   },
   "author": {
     "name": "Riyad Elberkawy",
@@ -20,7 +21,8 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "llms.txt"
   ],
   "sideEffects": [
     "**/*.css"
@@ -129,60 +131,17 @@
   },
   "keywords": [
     "react",
-    "stepper",
     "formik",
+    "formik-stepper",
+    "typescript",
+    "multi-step form",
+    "form wizard",
     "form stepper",
-    "validation",
-    "input-stepper",
-    "react-form",
-    "react-select",
-    "multi step form react",
-    "multi step form formik",
-    "multi step form",
-    "formik",
-    "material-ui",
-    "material-ui-stepper",
-    "form stepper",
-    "formik stepper",
-    "validation",
-    "formik validation",
-    "formik validation stepper",
-    "formik validation stepper material-ui",
-    "formik validation stepper material-ui stepper",
-    "formik validation stepper material-ui stepper form",
-    "material-ui validation",
-    "input-stepper",
-    "input stepper",
-    "input-stepper-formik",
-    "input stepper formik",
-    "input-stepper-formik-material-ui",
-    "input stepper formik material-ui",
-    "input-stepper-formik-material-ui-validation",
-    "form",
-    "formik",
-    "formik-material-ui",
-    "formik-material-ui-stepper",
-    "formik-material-ui-stepper-validation",
-    "formik-material-ui-stepper-validation-input",
-    "formik-material-ui-stepper-validation-input-stepper",
-    "react-form",
-    "react form",
-    "react-form-stepper",
-    "react form stepper",
-    "react-form-stepper-formik",
-    "react-select",
-    "react-input-stepper",
-    "react-formik",
-    "react-input-stepper",
-    "react-input-stepper-formik",
-    "react-input-stepper-formik-validation",
-    "react-input-stepper-formik-validation-react-select",
-    "react-input-stepper-formik-validation-react-select-formik",
-    "react-input-stepper-formik-validation-react-select-formik-form-stepper",
-    "react-input-stepper-formik-validation-react-select-formik-form-stepper-validation",
-    "multi step form react",
-    "multi step form formik",
-    "multi step form"
+    "conditional forms",
+    "form validation",
+    "accessible forms",
+    "headless forms",
+    "draft persistence"
   ],
   "browserslist": {
     "production": [
@@ -199,5 +158,8 @@
   "dependencies": {
     "classnames": "^2.5.1",
     "react-select": "^5.10.2"
+  },
+  "bugs": {
+    "url": "https://github.com/Riyad-Arafat/formik-stepper/issues"
   }
 }
