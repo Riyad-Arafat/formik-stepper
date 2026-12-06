@@ -17,4 +17,4 @@ React 19 is the active development and unit-test environment. Both React majors 
 - Headless imports must not require default UI styles.
 - Importing the package must remain safe in server-rendered environments.
 - Public types, stable step IDs, and render-slot contracts are part of the supported API.
-- The v2 demo remains unchanged until the documented migration phase.
+- The v3 [playground and form builder](./playground/) provide the interactive examples.

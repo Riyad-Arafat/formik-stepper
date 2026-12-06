@@ -2,7 +2,7 @@
   "name": "formik-stepper",
   "packageManager": "yarn@4.19.0",
   "version": "3.0.0-alpha.0",
-  "homepage": "https://formik-stepper.web.app/",
+  "homepage": "https://github.com/Riyad-Arafat/formik-stepper#playground-and-form-builder",
   "repository": {
     "type": "git",
     "url": "https://github.com/riyadelberkawy/formik-stepper.git"

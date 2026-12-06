@@ -1,6 +1,6 @@
 # v3 Responsive Verification
 
-Verified on October 2, 2026 against the standalone `docs/playground` workbench. The legacy `demos/` application remained unchanged.
+Verified on October 2, 2026 against the standalone `docs/playground` workbench.
 
 ## Viewport matrix
 
