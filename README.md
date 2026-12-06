@@ -2,11 +2,13 @@
 
 `formik-stepper` is a React and TypeScript library for building multi-step Formik forms. It supports per-step validation, conditional navigation, accessible field controls, and opt-in draft persistence for workflows such as checkout, onboarding, and applications.
 
+[**Explore the live playground**](https://riyad-arafat.github.io/formik-stepper/) to try multi-step forms, experiment with themes and validation, or build your own form and export the React code.
+
 React 18 and 19 and Formik 2.4 are supported in v3. See the [v3 migration guide](https://github.com/Riyad-Arafat/formik-stepper/blob/master/docs/v3-migration.md), [field reference](https://github.com/Riyad-Arafat/formik-stepper/blob/master/docs/v3-fields.md), and [plain-text documentation index](https://raw.githubusercontent.com/Riyad-Arafat/formik-stepper/master/llms.txt).
 
 ## Playground and form builder
 
-Open the [live playground](https://riyad-arafat.github.io/formik-stepper/) and [form builder](https://riyad-arafat.github.io/formik-stepper/#builder), or run `yarn docs:dev` for local development. The **Playground** lets you try indicator styles, themes, validation, and workflow examples. Open **Form builder** to arrange fields across steps, configure their properties, and test the result with the real Formik Stepper. Use **Code** to copy the generated React component.
+Open the [form builder](https://riyad-arafat.github.io/formik-stepper/#builder) to arrange fields across steps, configure their properties, and test the result with Formik Stepper. Use **Code** to copy the generated React component. For local development, run `yarn docs:dev`.
 
 Start with a blank form or load a template. Add and move fields using buttons and menus or drag and drop. Builder edits save to local storage in the current browser. The preview width selector lets you check the form at phone and tablet widths, and the code panel can copy or download the generated TSX.
 
