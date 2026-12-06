@@ -2,8 +2,11 @@ import React, { useRef, useState } from "react";
 import type { DragEvent } from "react";
 import type { StepIndicatorVariant } from "../../../src/fromikForm/types.ts";
 import { CodePanel } from "../CodePanel.tsx";
+import { PreviewFrame } from "../PreviewFrame.tsx";
+import { readDraft, templates, writeDraft } from "./builderDraft.ts";
+import type { BuilderDraft } from "./builderDraft.ts";
 import { FormPreview } from "./FormPreview.tsx";
-import { buildSnippet, createField, fieldProblem, fieldTypes, hasChoices, moveField, starterSteps } from "./formDefinition.ts";
+import { buildSnippet, createField, fieldProblem, fieldTypes, hasChoices, moveField } from "./formDefinition.ts";
 import type { BuilderField, FieldKind } from "./formDefinition.ts";
 
 type DragItem = { kind: FieldKind } | { field: BuilderField };
@@ -12,10 +15,13 @@ type View = "Design" | "Preview" | "Code";
 const palette = Object.entries(fieldTypes) as [FieldKind, (typeof fieldTypes)[FieldKind]][];
 
 export function FormBuilder({ active }: { active: boolean }) {
-  const [steps, setSteps] = useState(starterSteps);
-  const [activeStepId, setActiveStepId] = useState(starterSteps[0].id);
-  const [selectedId, setSelectedId] = useState<string | null>(starterSteps[0].fields[0].id);
-  const [variant, setVariant] = useState<StepIndicatorVariant>("numbered");
+  const [saved] = useState(readDraft);
+  const [draft, setDraft] = useState(saved.draft);
+  const [saveStatus, setSaveStatus] = useState(saved.status);
+  const [template, setTemplate] = useState<keyof typeof templates>("project");
+  const { steps, variant } = draft;
+  const [activeStepId, setActiveStepId] = useState(steps[0].id);
+  const [selectedId, setSelectedId] = useState<string | null>(steps[0].fields[0]?.id ?? null);
   const [view, setView] = useState<View>("Design");
   const [dragging, setDragging] = useState(false);
   const [dropTarget, setDropTarget] = useState("");
@@ -32,14 +38,48 @@ export function FormBuilder({ active }: { active: boolean }) {
   const invalidField = fields.find((field) => fieldProblem(field, fields));
   const canRun = fields.length > 0 && !invalidStep && !invalidField;
 
+  function updateDraft(next: BuilderDraft) {
+    setDraft(next);
+    setSaveStatus(writeDraft(next));
+  }
+
+  function setSteps(updated: BuilderDraft["steps"]) {
+    updateDraft({ ...draft, steps: updated });
+  }
+
+  function allocateId(prefix: "step" | "field") {
+    const ids = new Set([
+      ...steps.map((step) => step.id),
+      ...fields.flatMap((field) => [field.id, field.name.replaceAll("_", "-")]),
+    ]);
+    let id: string;
+    do {
+      id = `${prefix}-${nextId.current++}`;
+    } while (ids.has(id));
+    return id;
+  }
+
+  function loadTemplate() {
+    const selectedTemplate = templates[template];
+    const current = JSON.stringify(draft);
+    const next: BuilderDraft = { steps: selectedTemplate.steps, variant: "numbered" };
+    if (current !== JSON.stringify(next) && !window.confirm(`Replace your current form with “${selectedTemplate.label}”?`)) return;
+
+    finishDrag();
+    updateDraft(next);
+    selectStep(next.steps[0].id);
+    setView("Design");
+    setAnnouncement(`${selectedTemplate.label} loaded.`);
+  }
+
   function selectStep(id: string) {
     setActiveStepId(id);
     setSelectedId(null);
   }
 
   function addStep() {
-    const step = { id: `step-${nextId.current++}`, label: `Step ${steps.length + 1}`, fields: [] };
-    setSteps((current) => [...current, step]);
+    const step = { id: allocateId("step"), label: `Step ${steps.length + 1}`, fields: [] };
+    setSteps([...steps, step]);
     selectStep(step.id);
     setAnnouncement(`${step.label} added.`);
   }
@@ -61,21 +101,21 @@ export function FormBuilder({ active }: { active: boolean }) {
   }
 
   function placeField(item: DragItem, stepId: string, beforeId?: string) {
-    const field = "field" in item ? item.field : createField(item.kind, `field-${nextId.current++}`);
-    setSteps((current) => moveField(current, field, stepId, beforeId));
+    const field = "field" in item ? item.field : createField(item.kind, allocateId("field"));
+    setSteps(moveField(steps, field, stepId, beforeId));
     setActiveStepId(stepId);
     setSelectedId(field.id);
     setAnnouncement(`${field.label || "Field"} ${"field" in item ? "moved" : "added"} to ${steps.find(({ id }) => id === stepId)?.label}.`);
   }
 
   function updateField(changes: Partial<BuilderField>) {
-    setSteps((current) => current.map((step) => step.id === activeStepId
+    setSteps(steps.map((step) => step.id === activeStepId
       ? { ...step, fields: step.fields.map((field) => field.id === selectedId ? { ...field, ...changes } : field) }
       : step));
   }
 
   function removeField(field: BuilderField) {
-    setSteps((current) => current.map((step) => step.id === activeStepId
+    setSteps(steps.map((step) => step.id === activeStepId
       ? { ...step, fields: step.fields.filter(({ id }) => id !== field.id) }
       : step));
     setSelectedId(null);
@@ -131,6 +171,21 @@ export function FormBuilder({ active }: { active: boolean }) {
             </button>
           ))}
         </div>
+      </div>
+
+      <div className="builder__draft">
+        <div className="builder__templates">
+          <label>
+            Start from
+            <select value={template} onChange={(event) => setTemplate(event.target.value as keyof typeof templates)}>
+              {Object.entries(templates).map(([key, option]) => <option key={key} value={key}>{option.label}</option>)}
+            </select>
+          </label>
+          <button type="button" onClick={loadTemplate}>Load template</button>
+        </div>
+        <span className="builder__save-status" role="status">
+          {saveStatus === "Saved" ? "Saved in this browser" : saveStatus === "Unavailable" ? "Draft storage unavailable" : "Edits save in this browser"}
+        </span>
       </div>
 
       {view === "Design" && <div className="builder__steps" aria-label="Form steps">
@@ -226,7 +281,7 @@ export function FormBuilder({ active }: { active: boolean }) {
             <label>Step title
               <input value={activeStep.label} onChange={(event) => {
                 const label = event.target.value;
-                setSteps((current) => current.map((step) => step.id === activeStepId ? { ...step, label } : step));
+                setSteps(steps.map((step) => step.id === activeStepId ? { ...step, label } : step));
               }} />
             </label>
             <div className="builder__step-actions">
@@ -235,7 +290,7 @@ export function FormBuilder({ active }: { active: boolean }) {
               <button type="button" className="builder__remove" disabled={steps.length === 1} onClick={removeStep}>Remove step</button>
             </div>
             <label>Step indicator
-              <select value={variant} onChange={(event) => setVariant(event.target.value as StepIndicatorVariant)}>
+              <select value={variant} onChange={(event) => updateDraft({ ...draft, variant: event.target.value as StepIndicatorVariant })}>
                 <option value="numbered">Numbered</option>
                 <option value="progress">Progress</option>
                 <option value="compact">Compact</option>
@@ -282,7 +337,7 @@ export function FormBuilder({ active }: { active: boolean }) {
           }}>Back to design</button>
         </section>
       ) : view === "Preview" ? (
-        active && <FormPreview steps={steps} variant={variant} />
+        active && <PreviewFrame><FormPreview steps={steps} variant={variant} /></PreviewFrame>
       ) : (
         <CodePanel title="CustomForm.tsx" code={buildSnippet(steps, variant)} id="builder-code-title" />
       )}

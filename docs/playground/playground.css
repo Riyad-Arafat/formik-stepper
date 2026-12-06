@@ -208,3 +208,30 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   .workbench__mark, .segmented button[aria-pressed="true"], .theme-options button[aria-pressed="true"] { border: 2px solid Highlight; }
   .preview__canvas, .code-panel { border: 1px solid CanvasText; }
 }
+
+.preview-frame { border: 1px solid var(--studio-line); border-radius: .75rem; margin: 0 auto; max-width: 64rem; }
+.preview-frame__toolbar {
+  align-items: center;
+  background: var(--studio-paper);
+  border-radius: .75rem .75rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  justify-content: space-between;
+  padding: .75rem;
+}
+.preview-frame__toolbar label { align-items: center; display: flex; flex-wrap: wrap; font-size: .875rem; font-weight: 650; gap: .5rem; }
+.preview-frame__toolbar select, .builder__templates select {
+  background: var(--studio-paper);
+  border: 1px solid var(--studio-line);
+  border-radius: .5rem;
+  color: var(--studio-ink);
+  min-height: 2.75rem;
+  padding: .5rem .7rem;
+}
+.preview-frame__stage { background: #e4eae3; border-radius: 0 0 .75rem .75rem; border-top: 1px solid var(--studio-line); padding: clamp(.5rem, 2vw, 1.25rem); }
+.preview-frame__surface { margin-inline: auto; width: 100%; }
+.preview-frame :is(.preview__canvas, .builder__preview) { margin: 0 auto; }
+.code-panel__actions { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: end; }
+.code-panel__bar .code-panel__actions button:first-child { background: transparent; border: 1px solid #83978a; color: #f7faf6; }
+.code-panel__bar .code-panel__actions button:first-child:hover { background: #39493d; }

@@ -13,6 +13,7 @@ import { FormikStep } from "../../src/fromikForm/FormikStep.tsx";
 import { FormikStepper } from "../../src/fromikForm/FormikStepper.tsx";
 import type { StepIndicatorVariant } from "../../src/fromikForm/types.ts";
 import { CodePanel } from "./CodePanel.tsx";
+import { PreviewFrame } from "./PreviewFrame.tsx";
 import { WorkflowExamples } from "./WorkflowExamples.tsx";
 
 type ThemeId = "ink" | "harbor" | "plum";
@@ -255,9 +256,11 @@ export const Playground = () => {
               <h2 id="preview-title">Workspace setup</h2>
               <p>Try Next with empty fields to see validation and focus handling.</p>
             </div>
-            <button className="studio__action studio__action--secondary" type="button" onClick={() => setRestartKey((key) => key + 1)}>Reset example</button>
           </div>
 
+          <PreviewFrame actions={(
+            <button className="studio__action studio__action--secondary" type="button" onClick={() => setRestartKey((key) => key + 1)}>Reset example</button>
+          )}>
           <div className="preview__canvas">
             <FormikStepper
               key={`${restartKey}-${variant}-${fieldLayout}-${stepSurface}`}
@@ -318,6 +321,8 @@ export const Playground = () => {
               </FormikStep>
             </FormikStepper>
           </div>
+
+          </PreviewFrame>
 
           <CodePanel title="WorkspaceForm.tsx" code={snippet} id="code-title" />
 

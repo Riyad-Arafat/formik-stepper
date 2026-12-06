@@ -6,7 +6,7 @@ Build multi-step Formik forms with validation, conditional navigation, and acces
 
 Run `yarn docs:dev` to open the development workbench. The **Playground** lets you try indicator styles, themes, validation, and workflow examples. Open **Form builder** to arrange fields across steps, configure their properties, and test the result with the real Formik Stepper. Use **Code** to copy the generated React component.
 
-You can add fields and move them between steps using buttons and menus as well as drag and drop. The builder keeps edits while you switch workbench pages during the current session. Refreshing the tab resets the builder.
+Start with a blank form or load a template. Add and move fields using buttons and menus or drag and drop. Builder edits save to local storage in the current browser. The preview width selector lets you check the form at phone and tablet widths, and the code panel can copy or download the generated TSX.
 
 ## Installation
 

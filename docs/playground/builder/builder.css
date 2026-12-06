@@ -130,3 +130,9 @@
   .builder__field:has([aria-pressed="true"]), .builder__field[data-drop-active="true"] { outline: 2px solid Highlight; }
   .builder button[aria-pressed="true"] { border: 2px solid Highlight; }
 }
+
+.builder__draft { align-items: center; display: flex; flex-wrap: wrap; gap: .55rem 1rem; justify-content: space-between; margin-bottom: 1rem; }
+.builder__templates { align-items: center; display: flex; flex-wrap: wrap; gap: .5rem; }
+.builder__templates label { align-items: center; display: flex; flex-wrap: wrap; font-size: .875rem; font-weight: 650; gap: .5rem; }
+.builder__templates select { font-weight: 400; }
+.builder__save-status { color: var(--studio-muted); font-size: .85rem; }
