@@ -69,14 +69,31 @@ CI repeats the local quality gates and packed-consumer tests in separate jobs on
 - [ ] Confirm the React/Formik compatibility table.
 - [ ] Confirm every playground snippet compiles when copied into a fresh consumer.
 
+## 3.0.0-alpha.0 verification
+
+| Gate | Evidence |
+| --- | --- |
+| Registry version | npm listed v2.2.5 on `latest` and no existing `3.0.0-alpha.0` on December 6, 2026. Recheck immediately before publishing. |
+| Packed artifact | Reviewed all 51 entries. The tarball was 22,334 B packed and 89,502 B unpacked. Package smoke passed public entry resolution and size budgets. |
+| Representative migration | Built the repository's v2.2.5 BasicForm and MultiStep in a temporary React 18.3.1 and Vite 8.4.1 app. Installed the exact alpha tarball, added stable IDs, and changed the stylesheet import. Both builds showed validation errors. The two-step form supported forward and backward navigation, retained entered values, and submitted successfully. Alpha displayed the documented completion screen. |
+| Playground examples | Compiled ten snippets extracted from the built playground against the installed tarball with TypeScript 6.0.3. The set covers all four indicators, validation disabled with themed floating fields, and all five workflow examples. |
+| Browser verification | Chrome 158 passed the viewport matrix, keyboard activation of every error-summary link in the account step, async retry and dismissal, and completion. See the [responsive verification](./v3-responsive-verification.md) for media emulation and text scaling. |
+
+Manual VoiceOver and NVDA results are still needed. Record the OS, browser, screen reader version, and result for step announcements, validation links, async failure and retry, Dismiss focus restoration, and completion.
+
 ## Publish procedure
 
-Publishing is intentionally manual:
+Set the version in `package.json` if it differs from the intended unused prerelease version. Run the release gate, then build the tarball and complete the artifact checks against that file.
 
 ```bash
-npm version 3.0.0-alpha.0 --no-git-tag-version
 yarn verify:release
-npm publish --tag next
+npm pack
+```
+
+Publish the reviewed tarball after all alpha gates pass.
+
+```bash
+npm publish ./formik-stepper-3.0.0-alpha.0.tgz --tag next
 ```
 
 Immediately after publishing:

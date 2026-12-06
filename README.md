@@ -1,21 +1,21 @@
-# Introducing the Incredible React Formik Stepper Component!
+# Formik Stepper v3
 
-Get ready to take your form-building game to the next level with this revolutionary React component. With its seamless integration with the powerful Formik library, you'll be building forms faster and more efficiently than ever before. But that's not all - our unique validationSchema functionality means that the component won't advance to the next step unless all entries are properly validated. It's like having a personal form-checker built right in!
-
-And don't just take our word for it - check out the example below to see the full range of props and experience the magic of the React Formik Stepper Component for yourself.
+Build multi-step Formik forms with validation, conditional navigation, and accessible default controls.
 
 ## Installation
+
+Install the v3 prerelease from the npm `next` channel with React 18 or 19, matching React DOM, and Formik 2.4.
 
 Using npm:
 
 ```bash
-npm install formik-stepper
+npm install formik-stepper@next formik@^2.4.6
 ```
 
 Using yarn:
 
 ```bash
-yarn add formik-stepper
+yarn add formik-stepper@next formik@^2.4.6
 ```
 
 ### Style
@@ -23,15 +23,17 @@ yarn add formik-stepper
 Import the necessary styles:
 
 ```jsx
-import "formik-stepper/dist/style.css";
+import "formik-stepper/styles.css";
 ```
+
+The default indicator appears when the form has multiple steps. A successful submission displays a completion screen. See the [v2 migration guide](https://github.com/Riyad-Arafat/formik-stepper/blob/master/docs/v3-migration.md) for the upgrade steps.
 
 ### FormikStepper Props
 
 | Property          | Type    | Default Value | Description                                        |
 | ----------------- | ------- | ------------- | -------------------------------------------------- |
 | `Formik ...Props` | Various | N/A           | [Formik Props](https://formik.org/docs/api/formik) |
-| `withStepperLine` | Boolean | `false`       | Show or hide the stepper line                      |
+| `withStepperLine` | Boolean | `true`        | Pass `false` to hide the indicator                      |
 | `nextButton`      | Object  | N/A           | [Button Props](#button-props)                      |
 | `prevButton`      | Object  | N/A           | [Button Props](#button-props)                      |
 | `submitButton`    | Object  | N/A           | [Button Props](#button-props)                      |
@@ -92,7 +94,8 @@ and receive navigation state as render props.
 
 | Property | Type           | Default Value | Description                                                     |
 | -------- | -------------- | ------------- | --------------------------------------------------------------- |
-| `label`  | String         | N/A           | The text label of the step                                      |
+| `id`     | String         | Required      | Stable, unique identifier within the workflow |
+| `label`  | React node     | N/A           | The text label of the step                                      |
 | `icon`   | JSX Element    | Step Number   | Icon to display in the step circle                              |
 | `style`  | CSS Properties | N/A           | [CSS Properties](https://www.w3schools.com/react/react_css.asp) |
 

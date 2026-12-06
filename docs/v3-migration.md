@@ -79,7 +79,7 @@ import { FormikStepper, FormikStep } from "formik-stepper";
 import { StepperProvider, useStepper } from "formik-stepper/core";
 
 // Default Formik composition and fields.
-import { FormikStepper, FormikStep } from "formik-stepper/default";
+import { FormikStepper as DefaultStepper, FormikStep as DefaultStep } from "formik-stepper/default";
 
 // Optional draft persistence boundary.
 import { DraftPersistence } from "formik-stepper/persistence";

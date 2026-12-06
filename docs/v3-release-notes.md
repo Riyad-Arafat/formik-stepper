@@ -1,6 +1,6 @@
-# Formik Stepper v3 Release Notes
+# Formik Stepper 3.0.0-alpha.0
 
-> Draft for the v3 prerelease cycle. Version numbers, dates, and final support-window details will be added during Task 6.
+The v3 alpha is intended for the npm `next` channel. The stable release will use the `latest` channel.
 
 Formik Stepper v3 turns the library into an accessible, themeable workflow component while keeping the familiar Formik composition. It adds stable workflow identity, guarded navigation, conditional flows, explicit persistence, render slots, responsive indicator variants, and package entry points for both default and headless consumers.
 
@@ -19,6 +19,9 @@ Formik Stepper v3 turns the library into an accessible, themeable workflow compo
 - Render slots for indicators, progress, errors, navigation, transition failures, completion, and empty workflows.
 - Semantic navigation, live announcements, error-summary focus, linked field errors, reduced motion, and forced-colors support.
 - Separate root, core, default UI, persistence, and stylesheet exports.
+- Focus returns to the original navigation control when a failed async transition is dismissed, including after a failed retry.
+- External navigation controls through `navigationRef` and `hideDefaultButtons`.
+- Numeric inputs through `InputField type="number"`.
 - React 18 and React 19 compatibility fixtures using the packed npm artifact.
 
 ## Breaking changes
@@ -99,7 +102,7 @@ Custom render slots must retain the contracts described in [v3-accessibility.md]
 
 ## Package size
 
-The current v3 default entry has a 33,420 B dependency closure, while direct field imports range up to 6,513 B. Seven field subpaths let consumers avoid loading unrelated controls. Default CSS grows to cover the v3 field, state, responsive, theme, and accessibility systems. See [v3-package-size.md](./v3-package-size.md) for the methodology and budgets.
+The current v3 default entry has a 33,333 B dependency closure, while direct field imports range up to 6,453 B. Seven field subpaths let consumers avoid loading unrelated controls. Default CSS grows to cover the v3 field, state, responsive, theme, and accessibility systems. See [v3-package-size.md](./v3-package-size.md) for the methodology and budgets.
 
 ## Known prerelease work
 
