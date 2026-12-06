@@ -383,7 +383,6 @@ export const WorkflowExamples = () => {
     <section className="workflow-gallery" aria-labelledby="workflow-gallery-title">
       <div className="workflow-gallery__heading">
         <div>
-          <p className="preview__status">Workflow behavior</p>
           <h2 id="workflow-gallery-title">Test navigation contracts</h2>
           <p>These specimens exercise behavior that static API examples cannot show.</p>
         </div>

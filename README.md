@@ -2,6 +2,12 @@
 
 Build multi-step Formik forms with validation, conditional navigation, and accessible default controls.
 
+## Playground and form builder
+
+Run `yarn docs:dev` to open the development workbench. The **Playground** lets you try indicator styles, themes, validation, and workflow examples. Open **Form builder** to arrange fields across steps, configure their properties, and test the result with the real Formik Stepper. Use **Code** to copy the generated React component.
+
+You can add fields and move them between steps using buttons and menus as well as drag and drop. The builder keeps edits while you switch workbench pages during the current session. Refreshing the tab resets the builder.
+
 ## Installation
 
 Install the v3 prerelease from the npm `next` channel with React 18 or 19, matching React DOM, and Formik 2.4.
