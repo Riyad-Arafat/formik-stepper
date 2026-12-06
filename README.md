@@ -1,37 +1,84 @@
-# Introducing the Incredible React Formik Stepper Component!
+# Formik Stepper v3
 
-Get ready to take your form-building game to the next level with this revolutionary React component. With its seamless integration with the powerful Formik library, you'll be building forms faster and more efficiently than ever before. But that's not all - our unique validationSchema functionality means that the component won't advance to the next step unless all entries are properly validated. It's like having a personal form-checker built right in!
+`formik-stepper` is a React and TypeScript library for building multi-step Formik forms. It supports per-step validation, conditional navigation, accessible field controls, and opt-in draft persistence for workflows such as checkout, onboarding, and applications.
 
-And don't just take our word for it - check out the example below to see the full range of props and experience the magic of the React Formik Stepper Component for yourself.
+React 18 and 19 and Formik 2.4 are supported in v3. See the [v3 migration guide](https://github.com/Riyad-Arafat/formik-stepper/blob/master/docs/v3-migration.md), [field reference](https://github.com/Riyad-Arafat/formik-stepper/blob/master/docs/v3-fields.md), and [plain-text documentation index](https://raw.githubusercontent.com/Riyad-Arafat/formik-stepper/master/llms.txt).
+
+## Playground and form builder
+
+Run `yarn docs:dev` to open the development workbench. The **Playground** lets you try indicator styles, themes, validation, and workflow examples. Open **Form builder** to arrange fields across steps, configure their properties, and test the result with the real Formik Stepper. Use **Code** to copy the generated React component.
+
+Start with a blank form or load a template. Add and move fields using buttons and menus or drag and drop. Builder edits save to local storage in the current browser. The preview width selector lets you check the form at phone and tablet widths, and the code panel can copy or download the generated TSX.
+
+### Publish the playground
+
+In GitHub, set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. The **Deploy playground to GitHub Pages** workflow builds `docs-dist/` and deploys it on pushes to `master`. You can also run it manually from `master`. The deployment job reports the public URL.
 
 ## Installation
+
+When the v3 prerelease is available on npm, install it from the `next` channel with React 18 or 19, matching React DOM, and Formik 2.4. During the prerelease cycle, `latest` tracks v2.
 
 Using npm:
 
 ```bash
-npm install formik-stepper
+npm install formik-stepper@next formik@^2.4.6
 ```
 
 Using yarn:
 
 ```bash
-yarn add formik-stepper
+yarn add formik-stepper@next formik@^2.4.6
 ```
 
-### Style
+## Two-step example
 
-Import the necessary styles:
+```tsx
+import { FormikStep, FormikStepper, InputField } from "formik-stepper";
+import type { FormikStepperProps } from "formik-stepper";
+import "formik-stepper/styles.css";
 
-```jsx
-import "formik-stepper/dist/style.css";
+export function ContactForm({ onSubmit }: { onSubmit: FormikStepperProps["onSubmit"] }) {
+  return (
+    <FormikStepper
+      initialValues={{ fullName: "", email: "" }}
+      validate={({ fullName, email }) => ({
+        ...(!fullName?.trim() && { fullName: "Enter your name." }),
+        ...(!email?.includes("@") && { email: "Enter a valid email address." }),
+      })}
+      onSubmit={onSubmit}
+    >
+      <FormikStep id="name" label="Name">
+        <InputField name="fullName" label="Full name" required />
+      </FormikStep>
+      <FormikStep id="contact" label="Contact">
+        <InputField name="email" label="Email" type="email" required />
+      </FormikStep>
+    </FormikStepper>
+  );
+}
 ```
+
+Give each step a unique, stable ID. The default indicator appears when the form has multiple steps, and a successful submission displays a completion screen.
+
+## Package entry points
+
+| Import | Use |
+| --- | --- |
+| `formik-stepper` | Default components, built-in fields, and workflow utilities |
+| `formik-stepper/default` | Default stepper and field components |
+| `formik-stepper/core` | Headless state with `StepperProvider` and `useStepper` |
+| `formik-stepper/persistence` | Opt-in draft persistence with a consumer-owned adapter |
+| `formik-stepper/styles.css` | Styles for the default stepper and fields |
+| `formik-stepper/fields/input` | Direct field import, with other field subpaths listed in the field reference |
+
+## API reference
 
 ### FormikStepper Props
 
 | Property          | Type    | Default Value | Description                                        |
 | ----------------- | ------- | ------------- | -------------------------------------------------- |
 | `Formik ...Props` | Various | N/A           | [Formik Props](https://formik.org/docs/api/formik) |
-| `withStepperLine` | Boolean | `false`       | Show or hide the stepper line                      |
+| `withStepperLine` | Boolean | `true`        | Pass `false` to hide the indicator                      |
 | `nextButton`      | Object  | N/A           | [Button Props](#button-props)                      |
 | `prevButton`      | Object  | N/A           | [Button Props](#button-props)                      |
 | `submitButton`    | Object  | N/A           | [Button Props](#button-props)                      |
@@ -92,7 +139,8 @@ and receive navigation state as render props.
 
 | Property | Type           | Default Value | Description                                                     |
 | -------- | -------------- | ------------- | --------------------------------------------------------------- |
-| `label`  | String         | N/A           | The text label of the step                                      |
+| `id`     | String         | Required      | Stable, unique identifier within the workflow |
+| `label`  | React node     | N/A           | The text label of the step                                      |
 | `icon`   | JSX Element    | Step Number   | Icon to display in the step circle                              |
 | `style`  | CSS Properties | N/A           | [CSS Properties](https://www.w3schools.com/react/react_css.asp) |
 

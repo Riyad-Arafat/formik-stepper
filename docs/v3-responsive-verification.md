@@ -1,6 +1,6 @@
 # v3 Responsive Verification
 
-Verified on October 2, 2026 against the standalone `docs/playground` workbench. The legacy `demos/` application remained unchanged.
+Verified on October 2, 2026 against the standalone `docs/playground` workbench.
 
 ## Viewport matrix
 
@@ -22,3 +22,12 @@ Verified on October 2, 2026 against the standalone `docs/playground` workbench. 
 ## Result
 
 The responsive visual gate passes for the planned viewport matrix. Manual keyboard and screen-reader verification remains a separate release gate.
+
+
+## Alpha recheck on December 6, 2026
+
+Headless Chrome 158.0.8127.108 reported no document overflow at the four viewport widths above. Screenshots covered all four indicator variants, validation, pending navigation, a transition failure, an empty workflow, completion, and the workflow gallery examples.
+
+At 375 px and 768 px, doubling computed font sizes in the browser preserved document width. The 375 px validation screenshot showed readable error links and a visible focus outline. Chrome emulation activated forced colors and reduced motion, and the focused Next button retained an outline.
+
+Keyboard activation moved focus from every account error-summary link to its field. Retry advanced after an asynchronous failure. Dismiss returned focus to Next after the pending transition disabled it. VoiceOver and NVDA verification remains pending.

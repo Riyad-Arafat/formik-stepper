@@ -6,68 +6,129 @@ import { FormikStepper } from "../../src/fromikForm/FormikStepper.tsx";
 
 type ExampleId = "branching" | "recovery" | "persistence" | "controlled" | "surfaces";
 
-const snippets: Record<ExampleId, string> = {
-  branching: `<FormikStepper
-  initialValues={{ accountType: "personal", teamName: "" }}
-  nextStepId={(values) =>
-    values.accountType === "personal" ? "review" : undefined
-  }
-  onSubmit={save}
->
-  <FormikStep id="account" label="Account type">...</FormikStep>
-  <FormikStep id="team" label="Team">...</FormikStep>
-  <FormikStep id="review" label="Review">...</FormikStep>
-</FormikStepper>`,
-  recovery: `const failOnce = { current: true };
+const snippetImports = `import { FormikStep, FormikStepper } from "formik-stepper";
+import "formik-stepper/styles.css";`;
 
-<FormikStepper
-  initialValues={{ workspace: "" }}
-  beforeNext={async () => {
-    await checkAvailability();
-    if (failOnce.current) {
-      failOnce.current = false;
-      throw new Error("The availability check timed out.");
-    }
-    return true;
-  }}
-  onSubmit={save}
->
-  <FormikStep id="workspace" label="Workspace">...</FormikStep>
-  <FormikStep id="confirm" label="Confirm">...</FormikStep>
-</FormikStepper>`,
-  persistence: `const draftAdapter = {
+const snippets: Record<ExampleId, string> = {
+  branching: `import { InputField, RadioField } from "formik-stepper";
+${snippetImports}
+
+export function BranchingForm({ save }: { save: () => Promise<void> }) {
+  return (
+    <FormikStepper
+      initialValues={{ accountType: "personal", teamName: "" }}
+      nextStepId={(values) =>
+        values.accountType === "personal" ? "review" : undefined
+      }
+      onSubmit={save}
+    >
+      <FormikStep id="account" label="Account type">
+        <RadioField name="accountType" label="Account type" options={[
+          { label: "Personal", value: "personal" },
+          { label: "Business", value: "business" },
+        ]} />
+      </FormikStep>
+      <FormikStep id="team" label="Team">
+        <InputField name="teamName" label="Team name" />
+      </FormikStep>
+      <FormikStep id="review" label="Review">Review the application.</FormikStep>
+    </FormikStepper>
+  );
+}`,
+  recovery: `import { useRef } from "react";
+${snippetImports}
+
+export function RecoveryForm({ checkAvailability, save }: {
+  checkAvailability: () => Promise<void>;
+  save: () => Promise<void>;
+}) {
+  const failOnce = useRef(true);
+
+  return (
+    <FormikStepper
+      initialValues={{ workspace: "" }}
+      beforeNext={async () => {
+        await checkAvailability();
+        if (failOnce.current) {
+          failOnce.current = false;
+          throw new Error("The availability check timed out.");
+        }
+        return true;
+      }}
+      onSubmit={save}
+    >
+      <FormikStep id="workspace" label="Workspace">Choose a workspace.</FormikStep>
+      <FormikStep id="confirm" label="Confirm">Confirm the workspace.</FormikStep>
+    </FormikStepper>
+  );
+}`,
+  persistence: `import { InputField } from "formik-stepper";
+import type { StepperDraftAdapter } from "formik-stepper";
+${snippetImports}
+
+const draftAdapter: StepperDraftAdapter = {
   load: () => JSON.parse(localStorage.getItem("onboarding-draft") ?? "null"),
   save: (draft) => localStorage.setItem("onboarding-draft", JSON.stringify(draft)),
 };
 
-<FormikStepper initialValues={{ project: "" }} draftAdapter={draftAdapter} onSubmit={save}>
-  <FormikStep id="project" label="Project">...</FormikStep>
-  <FormikStep id="review" label="Review">...</FormikStep>
-</FormikStepper>`,
-  controlled: `const [activeStepId, setActiveStepId] = useState("profile");
+export function DraftForm({ save }: { save: () => Promise<void> }) {
+  return (
+    <FormikStepper initialValues={{ project: "" }} draftAdapter={draftAdapter} onSubmit={save}>
+      <FormikStep id="project" label="Project">
+        <InputField name="project" label="Project name" />
+      </FormikStep>
+      <FormikStep id="review" label="Review">Review the draft.</FormikStep>
+    </FormikStepper>
+  );
+}`,
+  controlled: `import { useState } from "react";
+${snippetImports}
 
-<FormikStepper
-  activeStepId={activeStepId}
-  onStepChange={setActiveStepId}
-  renderStepIndicator={({ activeStepIndex, steps }) => (
-    <p>{activeStepIndex + 1} / {steps.length}</p>
-  )}
-  renderNavigation={({ isLastStep, onNext, onPrevious, onSubmit }) => (
-    <nav>{/* Product-specific controls using guarded actions */}</nav>
-  )}
-  initialValues={{ displayName: "" }}
-  onSubmit={save}
->
-  ...
-</FormikStepper>`,
-  surfaces: `<FormikStepper
-  initialValues={{}}
-  onSubmit={save}
-  renderEmpty={() => <p>No applicable steps.</p>}
-  renderCompletion={({ values }) => <SuccessSummary values={values} />}
->
-  {steps.length ? steps : null}
-</FormikStepper>`,
+export function ControlledForm({ save }: { save: () => Promise<void> }) {
+  const [activeStepId, setActiveStepId] = useState("profile");
+
+  return (
+    <FormikStepper
+      activeStepId={activeStepId}
+      onStepChange={setActiveStepId}
+      renderStepIndicator={({ activeStepIndex, steps }) => (
+        <p>Step {activeStepIndex + 1} of {steps.length}</p>
+      )}
+      renderNavigation={({ isLastStep, isPending, onNext, onPrevious, onSubmit }) => (
+        <nav aria-label="Form actions">
+          <button type="button" disabled={isPending || activeStepId === "profile"} onClick={onPrevious}>
+            Back
+          </button>
+          <button type="button" disabled={isPending} onClick={isLastStep ? onSubmit : onNext}>
+            {isLastStep ? "Submit" : "Continue"}
+          </button>
+        </nav>
+      )}
+      initialValues={{ displayName: "" }}
+      onSubmit={save}
+    >
+      <FormikStep id="profile" label="Profile">Enter profile details.</FormikStep>
+      <FormikStep id="review" label="Review">Review your profile.</FormikStep>
+    </FormikStepper>
+  );
+}`,
+  surfaces: `${snippetImports}
+
+export function StatusForm({ showStep, save }: {
+  showStep: boolean;
+  save: () => Promise<void>;
+}) {
+  return (
+    <FormikStepper
+      initialValues={{}}
+      onSubmit={save}
+      renderEmpty={() => <p>No applicable steps.</p>}
+      renderCompletion={() => <p>Form submitted successfully.</p>}
+    >
+      {showStep ? <FormikStep id="confirm" label="Confirm">Ready to submit.</FormikStep> : null}
+    </FormikStepper>
+  );
+}`,
 };
 
 const BranchingExample = () => {
@@ -322,7 +383,6 @@ export const WorkflowExamples = () => {
     <section className="workflow-gallery" aria-labelledby="workflow-gallery-title">
       <div className="workflow-gallery__heading">
         <div>
-          <p className="preview__status">Workflow behavior</p>
           <h2 id="workflow-gallery-title">Test navigation contracts</h2>
           <p>These specimens exercise behavior that static API examples cannot show.</p>
         </div>

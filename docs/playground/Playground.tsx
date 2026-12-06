@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useMemo, useState } from "react";
 import type { FormikErrors, FormikValues } from "formik";
 import {
   CheckBoxField,
@@ -12,6 +12,8 @@ import {
 import { FormikStep } from "../../src/fromikForm/FormikStep.tsx";
 import { FormikStepper } from "../../src/fromikForm/FormikStepper.tsx";
 import type { StepIndicatorVariant } from "../../src/fromikForm/types.ts";
+import { CodePanel } from "./CodePanel.tsx";
+import { PreviewFrame } from "./PreviewFrame.tsx";
 import { WorkflowExamples } from "./WorkflowExamples.tsx";
 
 type ThemeId = "ink" | "harbor" | "plum";
@@ -77,11 +79,12 @@ const codeFor = ({ accent, controlSize, fieldLayout, radius, stepSurface, tint, 
   tint: string;
   validation: boolean;
   variant: StepIndicatorVariant;
-}) => `import {
+}) => `import type { CSSProperties } from "react";
+import {
   CheckBoxField, FormikStep, FormikStepper, InputField,
   NumberField, RadioField, SelectField, SwitchField, TextAreaField,
 } from "formik-stepper/default";
-import "formik-stepper/styles.css";
+${validation ? 'import type { FormikErrors, FormikValues } from "formik";\n' : ""}import "formik-stepper/styles.css";
 
 const initialValues = ${JSON.stringify(initialValues, null, 2)};
 
@@ -93,8 +96,8 @@ const planOptions = [
   { label: "Scale", value: "scale" },
 ];
 
-const validate = (values) => {
-  const errors = {};
+${validation ? `const validate = (values: FormikValues) => {
+  const errors: FormikErrors<FormikValues> = {};
   if (!values.fullName?.trim()) errors.fullName = "Enter your full name.";
   if (!values.email?.includes("@")) errors.email = "Enter a valid email address.";
   if ((values.password?.length ?? 0) < 8) errors.password = "Use at least 8 characters.";
@@ -106,38 +109,42 @@ const validate = (values) => {
   return errors;
 };
 
-const stepStyle = ${stepSurface === "plain" ? "{}" : `{ background: "${stepSurface === "tinted" ? tint : "#ffffff"}", padding: "24px", border: "1px solid #cbd2dd", borderRadius: "${radius + 4}px" }`};
+` : ""}const stepStyle = ${stepSurface === "plain" ? "{}" : `{ background: "${stepSurface === "tinted" ? tint : "#ffffff"}", padding: "clamp(1rem, 3vw, 1.5rem)", border: "1px solid var(--fs-color-border, #cbd2dd)", borderRadius: "${radius + 4}px" }`};
 
-<FormikStepper
-  initialValues={initialValues}
-  indicatorVariant="${variant}"
-  ${validation ? "validate={validate}\n  " : ""}onSubmit={saveWorkspace}
-  formClassName="my-stepper"
-  formStyle={{
-    "--fs-step-current": "${accent}",
-    "--fs-focus-ring": "${accent}",
-    "--fs-button-primary-hover": "${accent}",
-    "--fs-radius-control": "${radius}px",
-    "--fs-control-size": "${controlSize}px",
-  }}
->
-  <FormikStep id="account" label="Account" style={stepStyle}>
-    <InputField name="fullName" label="Full name" required ${fieldLayout === "floating" ? "floating " : ""}/>
-    <InputField name="email" label="Work email" type="email" required />
-    <InputField name="password" label="Password" type="password" required />
-    <NumberField name="seats" label="Team size" min={1} ${fieldLayout === "floating" ? "floating " : ""}/>
-  </FormikStep>
-  <FormikStep id="preferences" label="Preferences" style={stepStyle}>
-    <SelectField name="role" label="Primary role" options={roleOptions} ${fieldLayout === "floating" ? "floating " : ""}/>
-    <SelectField name="tools" label="Tools" options={toolOptions} isMulti ${fieldLayout === "floating" ? "floating " : ""}/>
-    <RadioField name="plan" label="Plan" options={planOptions} />
-    <SwitchField name="updates" label="Product updates" />
-  </FormikStep>
-  <FormikStep id="finish" label="Finish" style={stepStyle}>
-    <TextAreaField name="notes" label="What do you want to build?" maxLength={240} showCharacterCount ${fieldLayout === "floating" ? "floating " : ""}/>
-    <CheckBoxField name="terms" label="I accept the terms" required />
-  </FormikStep>
-</FormikStepper>`;
+export function WorkspaceForm({ onSave }: { onSave: (values: Record<string, unknown>) => Promise<void> }) {
+  return (
+    <FormikStepper
+      initialValues={initialValues}
+      indicatorVariant="${variant}"
+      ${validation ? "validate={validate}\n      " : ""}onSubmit={onSave}
+      formClassName="my-stepper"
+      formStyle={{
+        "--fs-step-current": "${accent}",
+        "--fs-focus-ring": "${accent}",
+        "--fs-button-primary-hover": "${accent}",
+        "--fs-radius-control": "${radius}px",
+        "--fs-control-size": "${controlSize}px",
+      } as CSSProperties}
+    >
+      <FormikStep id="account" label="Account" style={stepStyle}>
+        <InputField name="fullName" label="Full name" helperText="Use the name your team will recognize." required ${fieldLayout === "floating" ? "floating " : ""}/>
+        <InputField name="email" label="Work email" type="email" autoComplete="email" required ${fieldLayout === "floating" ? "floating " : ""}/>
+        <InputField name="password" label="Password" type="password" autoComplete="new-password" required ${fieldLayout === "floating" ? "floating " : ""}/>
+        <NumberField name="seats" label="Team size" helperText="You can change this later." min={1} max={500} required ${fieldLayout === "floating" ? "floating " : ""}/>
+      </FormikStep>
+      <FormikStep id="preferences" label="Preferences" style={stepStyle}>
+        <SelectField name="role" label="Primary role" options={roleOptions} required ${fieldLayout === "floating" ? "floating " : ""}/>
+        <SelectField name="tools" label="Tools you use" options={toolOptions} isMulti helperText="Choose any that apply." ${fieldLayout === "floating" ? "floating " : ""}/>
+        <RadioField name="plan" label="Workspace plan" options={planOptions} required />
+        <SwitchField name="updates" label="Send product updates" helperText="Occasional release notes; no marketing lists." />
+      </FormikStep>
+      <FormikStep id="finish" label="Finish" style={stepStyle}>
+        <TextAreaField name="notes" label="What do you want to build?" maxLength={240} rows={5} showCharacterCount required ${fieldLayout === "floating" ? "floating " : ""}/>
+        <CheckBoxField name="terms" label="I accept the workspace terms" required />
+      </FormikStep>
+    </FormikStepper>
+  );
+}`;
 
 export const Playground = () => {
   const [variant, setVariant] = useState<StepIndicatorVariant>("numbered");
@@ -148,12 +155,7 @@ export const Playground = () => {
   const [radius, setRadius] = useState(8);
   const [controlSize, setControlSize] = useState(44);
   const [validation, setValidation] = useState(true);
-  const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "failed">("idle");
   const [restartKey, setRestartKey] = useState(0);
-  const copyTimer = useRef<number | undefined>(undefined);
-
-  useEffect(() => () => window.clearTimeout(copyTimer.current), []);
-
   const theme = themes[themeId];
   const snippet = useMemo(
     () => codeFor({ accent, controlSize, fieldLayout, radius, stepSurface, tint: theme.tint, validation, variant }),
@@ -165,18 +167,6 @@ export const Playground = () => {
     setAccent(themes[id].accent);
   };
 
-  const copyCode = async () => {
-    try {
-      await navigator.clipboard.writeText(snippet);
-      setCopyStatus("copied");
-    } catch {
-      setCopyStatus("failed");
-    } finally {
-      window.clearTimeout(copyTimer.current);
-      copyTimer.current = window.setTimeout(() => setCopyStatus("idle"), 1800);
-    }
-  };
-
   const stepStyle: React.CSSProperties = stepSurface === "plain" ? {} : {
     background: stepSurface === "tinted" ? theme.tint : "#ffffff",
     border: "1px solid var(--fs-color-border, #cbd2dd)",
@@ -185,21 +175,18 @@ export const Playground = () => {
   };
 
   return (
-    <main className="workbench">
-      <header className="workbench__header">
-        <a className="workbench__brand" href="#preview">
-          <span aria-hidden="true" className="workbench__mark">FS</span>
-          <span>Formik Stepper <strong>component lab</strong></span>
-        </a>
-        <p>Configure the real API, test it, then copy the result.</p>
-      </header>
-
+    <main className="studio" id="playground" tabIndex={-1}>
+      <div className="studio__heading">
+        <div>
+          <h1>Playground</h1>
+          <p>Test themes, navigation, and validation with a working Formik Stepper.</p>
+        </div>
+        <a className="studio__action" href="#builder">Open form builder</a>
+      </div>
       <div className="workbench__layout">
         <aside className="controls" aria-labelledby="controls-title">
           <div>
-            <p className="controls__index">Configuration</p>
-            <h1 id="controls-title">Build your stepper</h1>
-            <p className="controls__intro">Every control changes both the live specimen and its generated integration code.</p>
+            <h2 id="controls-title">Appearance &amp; behavior</h2>
           </div>
 
           <label className="control-field">
@@ -266,13 +253,14 @@ export const Playground = () => {
         <section className="preview" id="preview" aria-labelledby="preview-title">
           <div className="preview__heading">
             <div>
-              <p className="preview__status">Live library specimen</p>
-              <h2 id="preview-title">Every field, one workflow</h2>
-              <p>Try Continue with empty fields to inspect validation, focus management, and the error summary.</p>
+              <h2 id="preview-title">Workspace setup</h2>
+              <p>Try Next with empty fields to see validation and focus handling.</p>
             </div>
-            <span className="preview__variant">{variant}</span>
           </div>
 
+          <PreviewFrame actions={(
+            <button className="studio__action studio__action--secondary" type="button" onClick={() => setRestartKey((key) => key + 1)}>Reset example</button>
+          )}>
           <div className="preview__canvas">
             <FormikStepper
               key={`${restartKey}-${variant}-${fieldLayout}-${stepSurface}`}
@@ -334,15 +322,9 @@ export const Playground = () => {
             </FormikStepper>
           </div>
 
-          <section className="code-panel" aria-labelledby="code-title">
-            <div className="code-panel__bar">
-              <div><p>Generated output</p><h3 id="code-title">JSX + theme tokens</h3></div>
-              <button type="button" onClick={copyCode} aria-live="polite">
-                {copyStatus === "copied" ? "Copied" : copyStatus === "failed" ? "Copy failed" : "Copy code"}
-              </button>
-            </div>
-            <pre tabIndex={0}><code>{snippet}</code></pre>
-          </section>
+          </PreviewFrame>
+
+          <CodePanel title="WorkspaceForm.tsx" code={snippet} id="code-title" />
 
           <WorkflowExamples />
         </section>

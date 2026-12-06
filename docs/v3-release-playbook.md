@@ -18,6 +18,7 @@ Do not reuse a published version. Increment the prerelease number for every arti
 Run the complete release gate from a clean checkout:
 
 ```bash
+npm install --global corepack@0.36.0
 corepack enable
 yarn install --immutable
 yarn verify:release
@@ -31,7 +32,7 @@ yarn verify:release
 4. Documentation playground production build.
 5. Packed-tarball installation, declaration compilation, export resolution, and SSR rendering under React 18 and React 19.
 
-CI repeats the local quality gates and packed-consumer tests in separate jobs on Node.js 22.
+CI repeats the local quality gates and packed-consumer tests in separate jobs on Node.js 26.
 
 ## Alpha checklist
 
@@ -69,25 +70,30 @@ CI repeats the local quality gates and packed-consumer tests in separate jobs on
 - [ ] Confirm the React/Formik compatibility table.
 - [ ] Confirm every playground snippet compiles when copied into a fresh consumer.
 
-## Publish procedure
+## 3.0.0-alpha.0 verification
 
-Publishing is intentionally manual:
+| Gate | Evidence |
+| --- | --- |
+| Registry version | npm listed v2.2.5 on `latest` and no existing `3.0.0-alpha.0` on December 6, 2026. Recheck immediately before publishing. |
+| Packed artifact | Reviewed all 51 entries. The tarball was 22,334 B packed and 89,502 B unpacked. Package smoke passed public entry resolution and size budgets. |
+| Representative migration | Built the repository's v2.2.5 BasicForm and MultiStep in a temporary React 18.3.1 and Vite 8.4.1 app. Installed the exact alpha tarball, added stable IDs, and changed the stylesheet import. Both builds showed validation errors. The two-step form supported forward and backward navigation, retained entered values, and submitted successfully. Alpha displayed the documented completion screen. |
+| Playground examples | Compiled ten snippets extracted from the built playground against the installed tarball with TypeScript 6.0.3. The set covers all four indicators, validation disabled with themed floating fields, and all five workflow examples. |
+| Browser verification | Chrome 158 passed the viewport matrix, keyboard activation of every error-summary link in the account step, async retry and dismissal, and completion. See the [responsive verification](./v3-responsive-verification.md) for media emulation and text scaling. |
 
-```bash
-npm version 3.0.0-alpha.0 --no-git-tag-version
-yarn verify:release
-npm publish --tag next
-```
+Manual VoiceOver and NVDA results are still needed. Record the OS, browser, screen reader version, and result for step announcements, validation links, async failure and retry, Dismiss focus restoration, and completion.
 
-Immediately after publishing:
+## GitHub Actions release
 
-1. Inspect `npm view formik-stepper@3.0.0-alpha.0 --json`.
-2. Install by exact version into a fresh directory; do not validate only through the `next` tag.
-3. Confirm `npm view formik-stepper dist-tags --json` keeps v2 on `latest` throughout alpha, beta, and RC.
-4. Create the matching Git commit and annotated tag only after the npm artifact is confirmed.
-5. Record verification evidence and known limitations in the GitHub release.
+Configure npm Trusted Publishing for the existing `formik-stepper` package. Select GitHub Actions, owner `Riyad-Arafat`, repository `formik-stepper`, and workflow filename `release.yml`. Enable the `npm publish` permission and leave the environment name empty. The workflow uses GitHub OIDC. See [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers/).
 
-For stable release, publish `3.0.0` with `latest` only after the RC artifact has completed all release gates.
+1. Set the intended version in `package.json` and merge the release commit into `master`.
+2. Open **Actions → Release npm package → Run workflow**. Select `master` and enter the exact version. Leave **Publish to npm and create a GitHub release** unchecked to build, verify, and download the tarball without changing npm or GitHub releases.
+3. To release, run the workflow from `master` with the same version and enable the publish option. The workflow verifies the tarball it publishes. Alpha, beta, and RC versions use npm `next`. Stable versions use npm `latest`.
+4. Check the workflow summary and the npm package page. GitHub creates the matching `v<version>` release from the verified commit after npm returns the expected tarball integrity and dist-tag.
+
+If publication succeeds and a later job fails, rerun the failed job. An existing npm version can be reused in the verification step only if its integrity and expected dist-tag match. A conflicting Git tag, different npm artifact, or changed dist-tag requires investigation before retrying.
+
+For stable v3, enter `3.0.0` after the package manifest has that version and the stable release gates have passed.
 
 ## Representative migration feedback
 

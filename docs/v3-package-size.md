@@ -17,11 +17,11 @@ The JavaScript totals are shipped-file measurements. Consumer bundlers may remov
 
 | Measurement | v2.2.5 | v3 current | Change |
 | --- | ---: | ---: | ---: |
-| Packed npm tarball | 13,595 B | 21,809 B | +8,214 B (+60.4%) |
-| Unpacked npm package | 53,905 B | 88,544 B | +34,639 B (+64.3%) |
-| Default UI JavaScript footprint | 32,872 B | 33,420 B | +548 B (+1.7%) |
-| All shipped JavaScript | 32,872 B | 34,677 B | +1,805 B (+5.5%) |
-| Default CSS | 5,696 B | 24,063 B | +18,367 B (+322.5%) |
+| Packed npm tarball | 13,595 B | 22,334 B | +8,739 B (+64.3%) |
+| Unpacked npm package | 53,905 B | 89,502 B | +35,597 B (+66.0%) |
+| Default UI JavaScript footprint | 32,872 B | 33,333 B | +461 B (+1.4%) |
+| All shipped JavaScript | 32,872 B | 34,511 B | +1,639 B (+5.0%) |
+| Default CSS | 5,696 B | 24,068 B | +18,372 B (+322.5%) |
 | Package entries | 43 | 51 | +8 |
 
 The packed and unpacked package is larger because v3 publishes more declarations, seven direct field subpaths, richer default UI styles, and accessibility states. The default compatibility entry has a small shared-chunk overhead, while consumers can now import one field without loading every other default field.
@@ -34,11 +34,11 @@ The repeatable `yarn test:package` check currently enforces:
 
 | Budget | Current | Limit |
 | --- | ---: | ---: |
-| Default entry dependency closure | 33,420 B | 34,000 B |
-| Largest direct field closure (`fields/select`) | 6,513 B | 7,000 B |
-| `core.js` entry | 115 B | 512 B |
+| Default entry dependency closure | 33,333 B | 34,000 B |
+| Largest direct field closure (`fields/select`) | 6,453 B | 7,000 B |
+| `core.js` entry | 93 B | 512 B |
 
-The size gate now measures consumer dependency closures instead of summing mutually exclusive entry shims. The default entry has 580 B of headroom, while every direct field must remain below 7 KB. The select entry is currently largest because its read-only mode reuses `InputField` in addition to React Select integration. All shipped JavaScript is still reported (34,677 B) but is not a consumer download path.
+The size gate now measures consumer dependency closures instead of summing mutually exclusive entry shims. The default entry has 667 B of headroom, while every direct field must remain below 7 KB. The select entry is currently largest because its read-only mode reuses `InputField` in addition to React Select integration. All shipped JavaScript is still reported (34,511 B) but is not a consumer download path.
 
 The core entry imports only the shared workflow context chunk and does not import the default UI, React Select, persistence implementation, or CSS. This is the primary size-sensitive path for custom interfaces.
 
