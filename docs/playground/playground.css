@@ -41,7 +41,7 @@ button, select { cursor: pointer; }
 .workbench__nav a, .workbench__source { align-items: center; border-radius: .5rem; display: flex; font-size: .875rem; min-height: 2.75rem; padding: .5rem .8rem; }
 .workbench__nav a[aria-current="page"] { background: #39493d; color: #fff; }
 .workbench__header a:hover { color: #b8e986; }
-.workbench__source { justify-self: end; }
+.workbench__links { display: flex; justify-self: end; }
 
 .studio { margin: 0 auto; max-width: 100rem; padding: 0 clamp(1rem, 3vw, 3rem) 3rem; }
 .studio__heading { align-items: center; display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; padding: clamp(1.35rem, 3vw, 2.75rem) 0 1.5rem; }

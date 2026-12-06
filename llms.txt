@@ -20,4 +20,4 @@ Use it for checkout, onboarding, registration, and application forms that need s
 - [Field reference](https://raw.githubusercontent.com/Riyad-Arafat/formik-stepper/master/docs/v3-fields.md): Built-in controls and their value shapes.
 - [Compatibility](https://raw.githubusercontent.com/Riyad-Arafat/formik-stepper/master/docs/v3-compatibility.md): React, Formik, and TypeScript support.
 - [Accessibility](https://raw.githubusercontent.com/Riyad-Arafat/formik-stepper/master/docs/v3-accessibility.md): Focus handling, error summaries, and custom renderer requirements.
-- [Playground and form builder](https://github.com/Riyad-Arafat/formik-stepper#playground-and-form-builder): Run the interactive tools locally and export a TSX form.
+- [Playground and form builder](https://riyad-arafat.github.io/formik-stepper/): Try form workflows and export a TSX form from the interactive builder.

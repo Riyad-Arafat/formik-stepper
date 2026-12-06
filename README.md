@@ -6,7 +6,7 @@ React 18 and 19 and Formik 2.4 are supported in v3. See the [v3 migration guide]
 
 ## Playground and form builder
 
-Run `yarn docs:dev` to open the development workbench. The **Playground** lets you try indicator styles, themes, validation, and workflow examples. Open **Form builder** to arrange fields across steps, configure their properties, and test the result with the real Formik Stepper. Use **Code** to copy the generated React component.
+Open the [live playground](https://riyad-arafat.github.io/formik-stepper/) and [form builder](https://riyad-arafat.github.io/formik-stepper/#builder), or run `yarn docs:dev` for local development. The **Playground** lets you try indicator styles, themes, validation, and workflow examples. Open **Form builder** to arrange fields across steps, configure their properties, and test the result with the real Formik Stepper. Use **Code** to copy the generated React component.
 
 Start with a blank form or load a template. Add and move fields using buttons and menus or drag and drop. Builder edits save to local storage in the current browser. The preview width selector lets you check the form at phone and tablet widths, and the code panel can copy or download the generated TSX.
 

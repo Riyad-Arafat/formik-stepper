@@ -24,7 +24,9 @@ export function Workbench() {
   }, []);
 
   useEffect(() => {
-    document.title = `${showBuilder ? "Form builder" : "Playground"} | Formik Stepper`;
+    document.title = showBuilder
+      ? "Formik Stepper Form Builder | Drag and Drop React Forms"
+      : "Formik Stepper Playground | React Multi-Step Form Builder";
     const route = showBuilder ? "builder" : "playground";
     if (window.location.hash === `#${route}`) {
       document.getElementById(route)?.focus({ preventScroll: true });
@@ -42,7 +44,10 @@ export function Workbench() {
           <a href="#playground" aria-current={!showBuilder ? "page" : undefined}>Playground</a>
           <a href="#builder" aria-current={showBuilder ? "page" : undefined}>Form builder</a>
         </nav>
-        <a className="workbench__source" href="https://github.com/Riyad-Arafat/formik-stepper">GitHub ↗</a>
+        <nav className="workbench__links" aria-label="Project resources">
+          <a className="workbench__source" href="https://www.npmjs.com/package/formik-stepper" aria-label="Formik Stepper on npm">npm ↗</a>
+          <a className="workbench__source" href="https://github.com/Riyad-Arafat/formik-stepper">GitHub ↗</a>
+        </nav>
       </header>
       {!showBuilder && <Playground />}
       {builderVisited && <div hidden={!showBuilder}><FormBuilder active={showBuilder} /></div>}
