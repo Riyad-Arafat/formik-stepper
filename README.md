@@ -10,6 +10,10 @@ Run `yarn docs:dev` to open the development workbench. The **Playground** lets y
 
 Start with a blank form or load a template. Add and move fields using buttons and menus or drag and drop. Builder edits save to local storage in the current browser. The preview width selector lets you check the form at phone and tablet widths, and the code panel can copy or download the generated TSX.
 
+### Publish the playground
+
+In GitHub, set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. The **Deploy playground to GitHub Pages** workflow builds `docs-dist/` and deploys it on pushes to `master`. You can also run it manually from `master`. The deployment job reports the public URL.
+
 ## Installation
 
 When the v3 prerelease is available on npm, install it from the `next` channel with React 18 or 19, matching React DOM, and Formik 2.4. During the prerelease cycle, `latest` tracks v2.

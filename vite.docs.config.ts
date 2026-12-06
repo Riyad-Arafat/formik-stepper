@@ -4,6 +4,7 @@ import { defineConfig } from "vite";
 
 export default defineConfig({
   root: resolve(import.meta.dirname, "docs/playground"),
+  base: "./",
   plugins: [
     {
       name: "docs-index",
